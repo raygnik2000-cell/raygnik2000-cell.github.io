@@ -1,1 +1,1913 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Cursos de diseño gráfico: Adobe Photoshop, Adobe Illustrator y Figma UI/UX con proyectos reales. Inscríbete en LCM Visuals.">
+    <meta name="robots" content="index, follow">
+    <!-- Google Search Console: pega aquí el código de verificación (etiqueta HTML) -->
+    <meta name="google-site-verification" content="PEGA_AQUI_EL_CODIGO_DE_SEARCH_CONSOLE">
+    <script>
+        // ===== CONFIGURACIÓN: reemplaza los valores entre corchetes y los IDs =====
+        window.LCM_CONFIG = {
+            ga4: 'G-XXXXXXXXXX',          // ID de medición de Google Analytics 4
+            clarity: 'XXXXXXXXXX',        // ID de proyecto de Microsoft Clarity
+            // Datos del responsable del tratamiento (aparecen en los textos legales)
+            razon: '[RAZÓN SOCIAL O NOMBRE DEL TITULAR]',
+            nit: '[NIT O CÉDULA]',
+            domicilio: '[DIRECCIÓN]',
+            ciudad: '[CIUDAD]',
+            correo: 'raygnik2000@gmail.com',
+            telefono: '[TELÉFONO]',
+            pasarela: '[NOMBRE DE LA PASARELA DE PAGOS]',
+            vigencia: '20 de noviembre de 2026'
+        };
+    </script>
+    <title>LCM Visuals - Diseño y CRM</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap" rel="stylesheet">
+
+    <!-- EmailJS SDK con tus credenciales -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script type="text/javascript">
+       (function(){
+          emailjs.init({
+            publicKey: "tNZBGBdYegY1mJqA3",
+          });
+       })();
+    </script>
+
+    <style>
+        :root {
+            --tinta: #15131C;
+            --lienzo: #F4F4F8;
+            --linea: rgba(21, 19, 28, .12);
+            --sombra: 0 1px 2px rgba(21, 19, 28, .05), 0 14px 32px -14px rgba(21, 19, 28, .22);
+            --foco: #6C4CF1;
+        }
+
+        html body {
+            font-family: 'Bricolage Grotesque', system-ui, sans-serif !important;
+            background: var(--lienzo) !important;
+            color: var(--tinta);
+        }
+
+        .uppercase { text-transform: none !important; }
+        h1, h2, h3 { letter-spacing: -0.025em; }
+        h1 { font-weight: 800 !important; line-height: 1.02 !important; }
+        h2 { font-weight: 800 !important; }
+
+        header {
+            background: rgba(255, 255, 255, .82) !important;
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--linea) !important;
+        }
+        header .bg-black { border-radius: 12px; }
+        header nav { text-transform: none; font-weight: 700; letter-spacing: 0; }
+
+        .brutal-card {
+            border: 1px solid var(--linea) !important;
+            border-radius: 28px;
+            box-shadow: var(--sombra);
+            transition: transform .2s ease, box-shadow .2s ease;
+        }
+        .brutal-card:hover { transform: translateY(-4px); }
+
+        .brutal-btn {
+            border: 0 !important;
+            border-radius: 999px;
+            box-shadow: 0 2px 0 rgba(21, 19, 28, .22);
+            text-transform: none !important;
+            font-weight: 700;
+            letter-spacing: 0;
+            padding-left: 1.15rem;
+            padding-right: 1.15rem;
+            transition: transform .15s ease, filter .15s ease;
+        }
+        .brutal-btn:hover { filter: brightness(1.05); }
+        .brutal-btn:active { transform: translateY(1px); box-shadow: 0 1px 0 rgba(21, 19, 28, .22); }
+        .brutal-btn.px-2.py-1 { padding: .25rem .6rem; }
+
+        .border-2.border-black { border-color: var(--linea) !important; }
+        .border-black { border-color: var(--linea) !important; }
+        span.inline-block.border-2 { border-radius: 999px; box-shadow: none !important; }
+
+        h1 span {
+            border: 0 !important;
+            border-radius: 16px;
+            display: inline-block;
+            padding: 0 .3em;
+            transform: rotate(-1.5deg);
+        }
+
+        .border-t-4 { border-top: 0 !important; }
+        html { scroll-padding-top: 6rem; }
+
+        /* Cada zona es un panel con su propio fondo y mucho aire entre ellas */
+        body > section[id] {
+            width: calc(100% - 2rem);
+            max-width: 80rem;
+            margin: 0 auto;
+            padding-top: 5rem;
+            padding-bottom: 5rem;
+            border-radius: 40px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--sombra);
+        }
+        #inicio h1 { max-width: 48rem; margin-left: auto; margin-right: auto; }
+
+        /* Inicio: formas geométricas sobre una cuadrícula de puntos */
+        #inicio {
+            margin-top: 2rem;
+            background:
+                radial-gradient(circle, rgba(21, 19, 28, .14) 1.5px, transparent 2px) 0 0 / 22px 22px,
+                #FFFFFF;
+        }
+
+        /* CRM: papel cuadriculado tipo plano técnico */
+        #crm-seccion {
+            background:
+                linear-gradient(rgba(77, 150, 255, .16) 1px, transparent 1px) 0 0 / 32px 32px,
+                linear-gradient(90deg, rgba(77, 150, 255, .16) 1px, transparent 1px) 0 0 / 32px 32px,
+                #EAF2FF;
+        }
+
+        /* Programas: puntos de trama de impresión sobre durazno */
+        #cursos {
+            background:
+                radial-gradient(rgba(21, 19, 28, .13) 2px, transparent 2.5px) 0 0 / 18px 18px,
+                #FFEBD9;
+        }
+
+        /* Mis cursos: hoja de cuaderno con línea de margen */
+        #lecciones {
+            background:
+                linear-gradient(90deg, transparent 56px, rgba(255, 107, 107, .5) 56px 58px, transparent 58px),
+                repeating-linear-gradient(transparent 0 31px, rgba(255, 107, 107, .2) 31px 32px) 0 0 / 100% 32px,
+                #FFF0F0;
+        }
+
+        /* Software: noche con brillo violeta y puntos de luz */
+        #software {
+            background:
+                radial-gradient(ellipse at 50% 0%, rgba(108, 76, 241, .6), transparent 60%),
+                radial-gradient(rgba(255, 255, 255, .15) 1.5px, transparent 2px) 0 0 / 24px 24px,
+                var(--tinta);
+        }
+        #software h2, #software > div > p { color: #fff !important; }
+        #software .brutal-card { border: 0 !important; }
+
+        /* Metodología: rayas diagonales verdes, como una lista de tareas */
+        #metodologia {
+            background:
+                repeating-linear-gradient(135deg, rgba(107, 203, 119, .18) 0 14px, transparent 14px 28px) 0 0 / 39.6px 39.6px,
+                #E6F7E9;
+        }
+
+        @media (max-width: 640px) {
+            body > section[id] { padding-top: 3rem; padding-bottom: 3rem; border-radius: 28px; }
+        }
+
+        [class*="shadow-["] { box-shadow: 0 8px 24px -12px rgba(21, 19, 28, .3) !important; }
+
+        input, select {
+            background: #fff !important;
+            border-radius: 14px !important;
+            border-color: var(--linea) !important;
+            padding: .7rem .9rem !important;
+        }
+        input:focus, select:focus { outline: 2px solid var(--foco); outline-offset: 1px; }
+        input[type="checkbox"] { padding: 0 !important; border-radius: 6px !important; }
+
+        .border-3 { border: 1px solid var(--linea); border-radius: 22px; overflow-x: auto; }
+        thead tr { background: var(--tinta) !important; }
+        tbody tr:hover { background: #F4F4F8; }
+
+        li.border-2 { border-radius: 18px !important; }
+        .w-full.bg-slate-200 { border-radius: 999px; border: 0 !important; background: #E6E6EE !important; }
+        .w-full.bg-slate-200 > div { border-radius: 999px; }
+
+        [id^="modal-"] { backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+        [id^="modal-"] .brutal-card:hover { transform: none; }
+
+        a:focus-visible, button:focus-visible { outline: 3px solid var(--foco); outline-offset: 2px; }
+        @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+    
+        /* ===== Más aire entre zonas ===== */
+        body > section[id] { margin: 0 auto; }
+        #contacto { margin-bottom: 6rem; }
+
+        /* ===== Fondo animado de toda la página ===== */
+        body::before {
+            content: ""; position: fixed; inset: -25%; z-index: -1; pointer-events: none;
+            background:
+                radial-gradient(circle at 22% 28%, rgba(166, 130, 255, .55), transparent 30%),
+                radial-gradient(circle at 78% 22%, rgba(255, 107, 107, .38), transparent 28%),
+                radial-gradient(circle at 70% 78%, rgba(255, 230, 0, .45), transparent 30%),
+                radial-gradient(circle at 26% 74%, rgba(77, 150, 255, .4), transparent 30%);
+            animation: deriva 26s ease-in-out infinite alternate;
+        }
+        body::after {
+            content: ""; position: fixed; inset: -60px; z-index: -1; pointer-events: none;
+            background: radial-gradient(rgba(21, 19, 28, .16) 1.5px, transparent 2px) 0 0 / 28px 28px;
+            animation: puntos 16s linear infinite;
+        }
+        @keyframes deriva {
+            from { transform: translate3d(-3%, -2%, 0) rotate(0deg) scale(1); }
+            to   { transform: translate3d(4%, 3%, 0) rotate(14deg) scale(1.15); }
+        }
+        @keyframes puntos { to { transform: translate(28px, 28px); } }
+
+        /* ===== Divisores: río de una sola línea ===== */
+        .divisor { position: relative; width: 100%; overflow: hidden; margin: 4rem 0; }
+        .divisor-rio { height: 7.5rem; }
+        .divisor-rio svg { display: block; }
+        .rio-onda { animation: rio-fluir 5s linear infinite; }
+        .rio-onda-0 { --o: -28px; }
+        .rio-onda-1 { --o: -80px; animation-duration: 8s; }
+        @keyframes rio-fluir { to { stroke-dashoffset: var(--o); } }
+
+        @media (max-width: 640px) {
+            .divisor { margin: 2rem 0; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            body::before, body::after, .rio-onda { animation: none !important; }
+        }
+
+        /* ===== Más animaciones ===== */
+        @keyframes subir { from { opacity: 0; translate: 0 28px; } to { opacity: 1; translate: 0 0; } }
+        @keyframes flotar { from { transform: translate3d(0, 0, 0) scale(1); } to { transform: translate3d(14px, -22px, 0) scale(1.07); } }
+        @keyframes girar { to { transform: rotate(360deg); } }
+        @keyframes bambolear { from { transform: rotate(-2.5deg); } to { transform: rotate(1.5deg); } }
+        @keyframes meneo { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-12deg) scale(1.1); } 75% { transform: rotate(10deg) scale(1.1); } }
+        @keyframes llenar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+        @keyframes emerger { from { opacity: 0; transform: translateY(24px) scale(.94); } to { opacity: 1; transform: none; } }
+        @keyframes velo { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes m-hero { to { background-position: 22px 22px, 0 0; } }
+        @keyframes m-rejilla { to { background-position: 32px 32px, 32px 32px, 0 0; } }
+        @keyframes m-trama { to { background-position: 18px 18px, 0 0; } }
+        @keyframes m-renglones { to { background-position: 0 0, 0 32px, 0 0; } }
+        @keyframes m-luces { to { background-position: 0 0, 24px 24px, 0 0; } }
+        @keyframes m-rayas { to { background-position: 39.6px 0, 0 0; } }
+
+        /* Fondos de cada zona en movimiento lento */
+        #inicio { animation: m-hero 22s linear infinite; }
+        #crm-seccion { animation: m-rejilla 20s linear infinite; }
+        #cursos { animation: m-trama 14s linear infinite; }
+        #lecciones { animation: m-renglones 10s linear infinite; }
+        #software { animation: m-luces 18s linear infinite; }
+        #metodologia { animation: m-rayas 12s linear infinite; }
+
+        /* Hero: entrada escalonada y formas flotantes */
+        #inicio > :not(.forma) { position: relative; z-index: 1; animation: subir .9s cubic-bezier(.2, .7, .2, 1) both; }
+        #inicio > :nth-child(1) { animation-delay: .05s; }
+        #inicio > :nth-child(2) { animation-delay: .18s; }
+        #inicio > :nth-child(3) { animation-delay: .32s; }
+        #inicio > :nth-child(4) { animation-delay: .46s; }
+        .forma { position: absolute; z-index: 0; pointer-events: none; }
+        .forma-amarilla { left: 5%; top: 9%; width: 150px; height: 150px; border-radius: 50%; background: #FFE600; animation: flotar 7s ease-in-out infinite alternate; }
+        .forma-roja { right: 4%; bottom: 7%; width: 190px; height: 190px; border-radius: 50%; background: #FF6B6B; animation: flotar 9s ease-in-out -3s infinite alternate-reverse; }
+        .forma-azul { right: 10%; top: 8%; width: 84px; height: 84px; border-radius: 50%; background: #4D96FF; animation: flotar 6s ease-in-out -1s infinite alternate; }
+        .forma-aro { left: 10%; bottom: 12%; width: 70px; height: 70px; border: 6px solid #A682FF; border-radius: 16px; animation: girar 14s linear infinite; }
+        h1 span { animation: bambolear 3.5s ease-in-out infinite alternate; }
+        @media (max-width: 640px) { .forma { scale: .55; opacity: .85; } }
+
+        /* Botones, menú y tarjetas con respuesta al pasar el cursor */
+        .brutal-btn:hover { transform: translateY(-2px); }
+        header nav a { position: relative; text-decoration: none !important; }
+        header nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -5px; height: 2px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .25s ease; }
+        header nav a:hover::after { transform: scaleX(1); }
+        header .bg-black { transition: transform .25s ease; }
+        header .bg-black:hover { transform: rotate(-6deg) scale(1.08); }
+        .software-card:hover { transform: translateY(-6px) rotate(-2deg) scale(1.05); }
+        .software-card:nth-child(even):hover { transform: translateY(-6px) rotate(2deg) scale(1.05); }
+        #cursos .brutal-card:hover .text-3xl { display: inline-block; animation: meneo .6s ease; }
+        .w-full.bg-slate-200 > div { transform-origin: left; animation: llenar .9s cubic-bezier(.2, .7, .2, 1) both; }
+
+        /* Ventanas emergentes con entrada suave */
+        [id^="modal-"] { animation: velo .25s ease backwards; }
+        [id^="modal-"] .brutal-card { animation: emerger .4s cubic-bezier(.2, .9, .3, 1.2) backwards; }
+
+        /* Aparición al hacer scroll (la pone el script y luego la quita) */
+        body .rv { opacity: 0; translate: 0 32px; transition: opacity .7s ease, translate .7s cubic-bezier(.2, .7, .2, 1); }
+        body .rv.rv-in { opacity: 1; translate: 0 0; transition-delay: calc(var(--i, 0) * 80ms); }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation: none !important; transition: none !important; }
+        }
+
+        /* ===== Cookies ===== */
+        #cookie-banner {
+            position: fixed; left: 50%; bottom: 1rem; transform: translateX(-50%);
+            width: calc(100% - 2rem); max-width: 52rem; z-index: 45;
+            background: #fff; border: 1px solid var(--linea); border-radius: 28px;
+            box-shadow: 0 20px 50px -12px rgba(21, 19, 28, .35);
+            padding: 1.1rem 1.25rem; gap: 1rem; align-items: center; justify-content: space-between; flex-wrap: wrap;
+            animation: emerger .5s cubic-bezier(.2, .9, .3, 1.2) backwards;
+        }
+        .cookie-texto { flex: 1 1 18rem; }
+        .cookie-botones { display: flex; flex-wrap: wrap; gap: .6rem; }
+        #cookie-reabrir {
+            position: fixed; left: 1rem; bottom: 1rem; z-index: 40; width: 46px; height: 46px;
+            border-radius: 50%; background: #fff; border: 1px solid var(--linea) !important;
+            box-shadow: var(--sombra); font-size: 1.35rem; line-height: 1; cursor: pointer;
+            transition: transform .25s ease;
+        }
+        #cookie-reabrir:hover { transform: rotate(-18deg) scale(1.1); }
+        .cookie-fila { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .7rem .9rem; border: 1px solid var(--linea); border-radius: 18px; background: #F4F4F8; cursor: pointer; }
+        .cookie-fila small { display: block; font-size: .72rem; opacity: .7; margin-top: .1rem; }
+        .cookie-fila input { width: 1.2rem; height: 1.2rem; accent-color: #15131C; flex: none; }
+
+        /* ===== Legal, pie de página y autorizaciones ===== */
+        .legal-cuerpo { max-height: 58vh; overflow-y: auto; padding-right: .5rem; font-size: .82rem; line-height: 1.6; }
+        .legal-cuerpo h4 { font-weight: 800; margin: 1rem 0 .25rem; font-size: .9rem; }
+        .legal-cuerpo ul { list-style: disc; padding-left: 1.2rem; }
+        .legal-cuerpo a, .aceptar-legal a, .aceptar-nota a { text-decoration: underline; font-weight: 700; }
+        .por-completar { background: #FFE600; color: #15131C; padding: 0 .25em; border-radius: 6px; }
+        .aceptar-legal { display: flex; gap: .6rem; align-items: flex-start; font-size: .72rem; line-height: 1.35; margin: .5rem 0; cursor: pointer; }
+        .aceptar-legal input { width: 1.1rem; height: 1.1rem; flex: none; margin-top: .1rem; accent-color: #15131C; }
+        .pie { width: calc(100% - 2rem); max-width: 80rem; margin: 0 auto 2rem; padding: 2rem; border-radius: 32px; background: var(--tinta); color: #fff; }
+        .pie-fila { display: flex; flex-wrap: wrap; gap: 1.5rem; justify-content: space-between; align-items: flex-start; }
+        .pie-marca { font-size: 1.25rem; font-weight: 800; letter-spacing: -.02em; }
+        .pie p { font-size: .8rem; opacity: .8; margin-top: .25rem; }
+        .pie-enlaces { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; font-size: .85rem; font-weight: 700; }
+        .pie-enlaces a:hover { text-decoration: underline; }
+        .pie-pequeno { margin-top: 1.5rem !important; padding-top: 1rem; border-top: 1px solid rgba(255, 255, 255, .15); font-size: .72rem !important; }
+
+        /* Metodología: tarjetas clicables */
+        [data-metodo] { cursor: pointer; }
+        [data-metodo]::after { content: "Ver más →"; display: block; margin-top: .75rem; font-size: .72rem; font-weight: 800; }
+
+        /* ===== Zonas nuevas ===== */
+        @keyframes m-cuadros { to { background-position: 48px 48px, 0 0; } }
+        @keyframes m-diag { to { background-position: 31.11px 0, 0 0; } }
+        @keyframes m-lunares { to { background-position: 48px 48px, 0 0; } }
+        #incluye {
+            background: conic-gradient(rgba(107, 203, 119, .16) 25%, transparent 0 50%, rgba(107, 203, 119, .16) 0 75%, transparent 0) 0 0 / 48px 48px, #DDF5EA;
+            animation: m-cuadros 24s linear infinite;
+        }
+        #como {
+            background: repeating-linear-gradient(45deg, rgba(166, 130, 255, .22) 0 2px, transparent 2px 22px) 0 0 / 31.11px 31.11px, #EFE9FF;
+            animation: m-diag 14s linear infinite;
+        }
+        #faq {
+            background: radial-gradient(rgba(255, 107, 107, .28) 6px, transparent 7px) 0 0 / 48px 48px, #FFE8EF;
+            animation: m-lunares 20s linear infinite;
+        }
+        #contacto {
+            background:
+                radial-gradient(circle at 18% 25%, rgba(255, 230, 0, .4), transparent 40%),
+                radial-gradient(circle at 85% 80%, rgba(255, 107, 107, .45), transparent 42%),
+                radial-gradient(circle at 70% 15%, rgba(77, 150, 255, .4), transparent 38%),
+                var(--tinta);
+            color: #fff;
+        }
+        #contacto h2, #contacto p { color: #fff !important; }
+
+        .icono { width: 3.25rem; height: 3.25rem; border-radius: 16px; display: grid; place-items: center; font-size: 1.6rem; border: 1px solid var(--linea); margin-bottom: .9rem; }
+        .paso-num { font-size: 3.2rem; font-weight: 800; letter-spacing: -.04em; line-height: 1; }
+        .faq summary { cursor: pointer; font-weight: 800; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+        .faq summary::-webkit-details-marker { display: none; }
+        .faq summary::after { content: "+"; font-size: 1.6rem; line-height: 1; transition: transform .25s ease; }
+        .faq[open] summary::after { transform: rotate(45deg); }
+        .faq p { margin-top: .75rem; font-size: .88rem; line-height: 1.6; }
+    </style>
+</head>
+<body class="text-black min-h-screen flex flex-col selection:bg-[#FFE600]">
+
+    <!-- Navbar -->
+    <header class="border-b-4 border-black bg-[#FFE600] sticky top-0 z-40 px-6 py-4">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <div class="bg-black text-white p-2 font-bold text-xl">LCM</div>
+                <span class="font-bold text-lg tracking-wider">Visuals</span>
+            </div>
+            <nav class="hidden lg:flex gap-6 font-bold text-sm uppercase">
+                <a href="#crm-seccion" class="hover:underline text-blue-900 font-black">CRM Leads</a>
+                <a href="#cursos" class="hover:underline">Cursos</a>
+                <a href="#lecciones" class="hover:underline">Mis Cursos</a>
+                <a href="#software" class="hover:underline">Software</a>
+                <a href="#metodologia" class="hover:underline">Método</a>
+                <a href="#faq" class="hover:underline">FAQ</a>
+                <a href="#contacto" class="hover:underline">Contacto</a>
+            </nav>
+            <div class="flex gap-3 items-center">
+                <button type="button" id="btn-panel-admin" style="display: none;" onclick="abrirModal('modal-admin'); prepararCreacionCurso();" class="brutal-btn bg-[#6BCB77] text-black px-4 py-2 text-xs font-bold uppercase flex items-center gap-1">
+                    <i class="ph-bold ph-gear"></i> Panel Admin
+                </button>
+
+                <button type="button" onclick="abrirModal('modal-info')" class="brutal-btn bg-[#4D96FF] text-white px-4 py-2 text-xs font-bold uppercase">Más información</button>
+
+                <div id="auth-guest-buttons" class="flex gap-3">
+                    <button type="button" onclick="abrirModal('modal-login')" class="brutal-btn bg-white px-4 py-2 text-xs font-bold uppercase">Entrar</button>
+                    <button type="button" onclick="abrirModal('modal-register')" class="brutal-btn bg-[#FF6B6B] text-white px-4 py-2 text-xs font-bold uppercase">Registro</button>
+                </div>
+
+                <div id="auth-user-buttons" style="display: none;" class="flex items-center gap-3">
+                    <span id="user-display-name" data-clarity-mask="True" class="text-xs font-bold uppercase bg-black text-white px-3 py-2 border-2 border-black"></span>
+                    <button type="button" onclick="cerrarSesion()" class="brutal-btn bg-[#FF6B6B] text-white px-4 py-2 text-xs font-bold uppercase flex items-center gap-1">
+                        <i class="ph-bold ph-sign-out"></i> Cerrar sesión
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section id="inicio" class="py-20 px-6 text-center max-w-4xl mx-auto">
+        <span class="bg-[#4D96FF] text-white font-bold text-xs uppercase px-3 py-1 border-2 border-black inline-block mb-6 shadow-[3px_3px_0px_0px_#000]">Masterclass 2026</span>
+        <h1 class="text-4xl md:text-6xl font-bold uppercase leading-tight mb-6">
+            Domina el software de <span class="bg-[#FFE600] px-2 border-2 border-black">diseño gráfico</span>
+        </h1>
+        <p class="text-base md:text-lg font-medium mb-8 max-w-2xl mx-auto">
+            Aprende Photoshop, Illustrator, Figma y Premiere Pro mediante proyectos reales.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+            <a href="#cursos" class="brutal-btn bg-[#15131C] text-white font-bold text-base px-8 py-4 inline-block uppercase">Ver catálogo de cursos</a>
+            <button type="button" onclick="abrirModal('modal-info')" class="brutal-btn bg-[#4D96FF] text-white font-bold text-base px-8 py-4 inline-block uppercase">Quiero más información</button>
+        </div>
+        <span class="forma forma-amarilla" aria-hidden="true"></span>
+        <span class="forma forma-roja" aria-hidden="true"></span>
+        <span class="forma forma-azul" aria-hidden="true"></span>
+        <span class="forma forma-aro" aria-hidden="true"></span>
+    </section>
+
+    <div class="divisor divisor-rio" aria-hidden="true"></div>
+
+    <!-- 6. CÓMO FUNCIONA -->
+    <section id="como" class="py-16 px-6 max-w-7xl mx-auto w-full border-t-4 border-black">
+        <div class="text-center mb-10">
+            <span class="bg-[#A682FF] text-white font-bold text-xs uppercase px-3 py-1 border-2 border-black inline-block mb-2 shadow-[2px_2px_0px_0px_#000]">En 4 pasos</span>
+            <h2 class="text-3xl font-bold uppercase">Cómo funciona</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="brutal-card bg-white p-6">
+                <div class="paso-num" style="color:#FFE600; -webkit-text-stroke: 2px #15131C;">01</div>
+                <h3 class="font-bold text-lg mt-3 mb-1">Crea tu cuenta</h3>
+                <p class="text-sm font-medium">Regístrate con tu correo en menos de un minuto.</p>
+            </div>
+            <div class="brutal-card bg-white p-6">
+                <div class="paso-num" style="color:#FF6B6B; -webkit-text-stroke: 2px #15131C;">02</div>
+                <h3 class="font-bold text-lg mt-3 mb-1">Elige tu curso</h3>
+                <p class="text-sm font-medium">Escoge Photoshop, Illustrator o Figma e inscríbete.</p>
+            </div>
+            <div class="brutal-card bg-white p-6">
+                <div class="paso-num" style="color:#4D96FF; -webkit-text-stroke: 2px #15131C;">03</div>
+                <h3 class="font-bold text-lg mt-3 mb-1">Aprende a tu ritmo</h3>
+                <p class="text-sm font-medium">Mira las lecciones, descarga el material y practica.</p>
+            </div>
+            <div class="brutal-card bg-white p-6">
+                <div class="paso-num" style="color:#6BCB77; -webkit-text-stroke: 2px #15131C;">04</div>
+                <h3 class="font-bold text-lg mt-3 mb-1">Marca tu avance</h3>
+                <p class="text-sm font-medium">Completa las lecciones y obtén tu certificado.</p>
+            </div>
+        </div>
+        <div class="text-center mt-10">
+            <button type="button" onclick="abrirModal('modal-register')" class="brutal-btn bg-[#15131C] text-white font-bold text-base px-8 py-4">Crear mi cuenta</button>
+        </div>
+    </section>
+
+    <div class="divisor divisor-rio" aria-hidden="true"></div>
+
+    <!-- 7. QUÉ INCLUYE -->
+    <section id="incluye" class="py-16 px-6 max-w-7xl mx-auto w-full border-t-4 border-black">
+        <div class="text-center mb-10">
+            <span class="bg-[#4D96FF] text-white font-bold text-xs uppercase px-3 py-1 border-2 border-black inline-block mb-2 shadow-[2px_2px_0px_0px_#000]">Todo en un lugar</span>
+            <h2 class="text-3xl font-bold uppercase">Qué incluye cada curso</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="brutal-card bg-white p-6">
+                <div class="icono" style="background:#FF6B6B"><i class="ph-bold ph-play-circle"></i></div>
+                <h3 class="font-bold text-lg mb-1">Videos lección a lección</h3>
+                <p class="text-sm font-medium">Clases en video organizadas por lecciones para que avances paso a paso.</p>
+            </div>
+            <div class="brutal-card bg-white p-6">
+                <div class="icono" style="background:#6BCB77"><i class="ph-bold ph-download"></i></div>
+                <h3 class="font-bold text-lg mb-1">Material descargable</h3>
+                <p class="text-sm font-medium">Archivos de práctica y recursos para trabajar junto a cada clase.</p>
+            </div>
+            <div class="brutal-card bg-white p-6">
+                <div class="icono" style="background:#FFD93D"><i class="ph-bold ph-chart-bar"></i></div>
+                <h3 class="font-bold text-lg mb-1">Seguimiento de progreso</h3>
+                <p class="text-sm font-medium">Marca cada lección completada y mira tu avance en porcentaje.</p>
+            </div>
+            <div class="brutal-card bg-white p-6">
+                <div class="icono" style="background:#4D96FF"><i class="ph-bold ph-folder-open"></i></div>
+                <h3 class="font-bold text-lg mb-1">Proyectos reales</h3>
+                <p class="text-sm font-medium">Ejercicios con entregables de nivel profesional para tu portafolio.</p>
+            </div>
+            <div class="brutal-card bg-white p-6">
+                <div class="icono" style="background:#A682FF"><i class="ph-bold ph-user-circle"></i></div>
+                <h3 class="font-bold text-lg mb-1">Área de alumno</h3>
+                <p class="text-sm font-medium">Un solo lugar con todos tus cursos, lecciones y recursos.</p>
+            </div>
+            <div class="brutal-card bg-white p-6">
+                <div class="icono" style="background:#FFE600"><i class="ph-bold ph-certificate"></i></div>
+                <h3 class="font-bold text-lg mb-1">Certificado</h3>
+                <p class="text-sm font-medium">Acredita tus habilidades técnicas al finalizar cada módulo.</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="divisor divisor-rio" aria-hidden="true"></div>
+
+    <!-- 1. MÓDULO CRM DE LEADS -->
+    <section id="crm-seccion" data-clarity-mask="True" class="py-16 px-6 max-w-7xl mx-auto w-full border-t-4 border-black bg-white">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
+            <div>
+                <span class="bg-[#4D96FF] text-white font-bold text-xs uppercase px-3 py-1 border-2 border-black inline-block mb-2 shadow-[2px_2px_0px_0px_#000]">Módulo CRM</span>
+                <h2 class="text-3xl font-bold uppercase">Gestión de contactos y leads</h2>
+            </div>
+            <button type="button" onclick="abrirModal('modal-nuevo-lead')" class="brutal-btn bg-[#6BCB77] px-4 py-2 text-xs font-bold uppercase flex items-center gap-1">
+                <i class="ph-bold ph-user-plus text-base"></i> Nuevo contacto
+            </button>
+        </div>
+
+        <div class="brutal-card bg-[#FFFDF7] p-4 mb-6 grid grid-cols-1 md:grid-cols-4 gap-4">
+            <div>
+                <label class="block text-[10px] font-bold uppercase mb-1">Buscar por nombre o correo</label>
+                <input type="text" id="crm-search" oninput="filtrarCRM()" placeholder="Ej: Carlos..." class="w-full border-2 border-black p-2 text-xs bg-white focus:outline-none">
+            </div>
+            <div>
+                <label class="block text-[10px] font-bold uppercase mb-1">Filtrar por etapa</label>
+                <select id="crm-filtro-etapa" onchange="filtrarCRM()" class="w-full border-2 border-black p-2 text-xs font-bold bg-white focus:outline-none">
+                    <option value="">Todas las etapas</option>
+                    <option value="Lead">Lead</option>
+                    <option value="Interesado">Interesado</option>
+                    <option value="Inscrito">Inscrito</option>
+                    <option value="VIP">VIP</option>
+                </select>
+            </div>
+            <div>
+                <label class="block text-[10px] font-bold uppercase mb-1">Filtrar por curso de interés</label>
+                <select id="crm-filtro-curso" onchange="filtrarCRM()" class="w-full border-2 border-black p-2 text-xs font-bold bg-white focus:outline-none">
+                    <option value="">Todos los cursos</option>
+                    <option value="Adobe Photoshop">Adobe Photoshop</option>
+                    <option value="Adobe Illustrator">Adobe Illustrator</option>
+                    <option value="Figma UI/UX">Figma UI/UX</option>
+                </select>
+            </div>
+            <div>
+                <label class="block text-[10px] font-bold uppercase mb-1">Filtrar por origen</label>
+                <select id="crm-filtro-origen" onchange="filtrarCRM()" class="w-full border-2 border-black p-2 text-xs font-bold bg-white focus:outline-none">
+                    <option value="">Todos los orígenes</option>
+                    <option value="Formulario Web">Formulario Web</option>
+                    <option value="Registro Directo">Registro Directo</option>
+                    <option value="Pasarela de Pago">Pasarela de Pago</option>
+                    <option value="Campaña Ads">Campaña Ads</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="border-3 border-black overflow-x-auto shadow-[4px_4px_0px_0px_#000]">
+            <table class="w-full text-left border-collapse bg-white">
+                <thead>
+                    <tr class="bg-black text-white text-xs uppercase">
+                        <th class="p-3 border-r-2 border-white">Nombre</th>
+                        <th class="p-3 border-r-2 border-white">Correo</th>
+                        <th class="p-3 border-r-2 border-white">Teléfono</th>
+                        <th class="p-3 border-r-2 border-white">Curso de interés</th>
+                        <th class="p-3 border-r-2 border-white">Origen</th>
+                        <th class="p-3 border-r-2 border-white">Etapa</th>
+                        <th class="p-3 text-center">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="crm-tabla-body" class="text-xs font-medium divide-y-2 divide-black"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <div class="divisor divisor-rio" aria-hidden="true"></div>
+
+    <!-- 2. PROGRAMAS DESTACADOS -->
+    <section id="cursos" class="py-16 px-6 max-w-7xl mx-auto w-full border-t-4 border-black">
+        <h2 class="text-3xl font-bold uppercase mb-8">Programas destacados</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="brutal-card bg-[#FFD93D] p-6 flex flex-col justify-between">
+                <div>
+                    <div class="text-3xl font-bold mb-2">Ps</div>
+                    <h3 class="text-xl font-bold mb-2">Adobe Photoshop</h3>
+                    <p class="text-xs font-medium mb-4">Retoque digital, fotomontaje y tratamiento de color profesional.</p>
+                </div>
+                <div class="flex justify-between items-center mt-4 pt-3 border-t-2 border-black">
+                    <span class="bg-black text-white text-[10px] px-2 py-1 uppercase font-bold">$50.000 COP</span>
+                    <div id="btn-curso-1">
+                        <button type="button" onclick="abrirPasarelaPago('Adobe Photoshop', 50000)" class="brutal-btn bg-white text-black px-3 py-1.5 text-xs font-bold uppercase">Inscribirme</button>
+                    </div>
+                </div>
+            </div>
+            <div class="brutal-card bg-[#FF6B6B] text-white p-6 flex flex-col justify-between">
+                <div>
+                    <div class="text-3xl font-bold mb-2">Ai</div>
+                    <h3 class="text-xl font-bold mb-2">Adobe Illustrator</h3>
+                    <p class="text-xs font-medium mb-4 text-slate-100">Ilustración vectorial, desarrollo de marcas e iconografía.</p>
+                </div>
+                <div class="flex justify-between items-center mt-4 pt-3 border-t-2 border-black">
+                    <span class="bg-white text-black text-[10px] px-2 py-1 uppercase font-bold">$50.000 COP</span>
+                    <div id="btn-curso-2">
+                        <button type="button" onclick="abrirPasarelaPago('Adobe Illustrator', 50000)" class="brutal-btn bg-white text-black px-3 py-1.5 text-xs font-bold uppercase">Inscribirme</button>
+                    </div>
+                </div>
+            </div>
+            <div class="brutal-card bg-[#4D96FF] text-white p-6 flex flex-col justify-between">
+                <div>
+                    <div class="text-3xl font-bold mb-2">Fg</div>
+                    <h3 class="text-xl font-bold mb-2">Figma UI/UX</h3>
+                    <p class="text-xs font-medium mb-4 text-slate-100">Diseño de interfaces web/app y prototipado interactivo.</p>
+                </div>
+                <div class="flex justify-between items-center mt-4 pt-3 border-t-2 border-black">
+                    <span class="bg-white text-black text-[10px] px-2 py-1 uppercase font-bold">$50.000 COP</span>
+                    <div id="btn-curso-3">
+                        <button type="button" onclick="abrirPasarelaPago('Figma UI/UX', 50000)" class="brutal-btn bg-white text-black px-3 py-1.5 text-xs font-bold uppercase">Inscribirme</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="divisor divisor-rio" aria-hidden="true"></div>
+
+    <!-- 3. MIS CURSOS Y PROGRESO (AULA VIRTUAL) -->
+    <section id="lecciones" class="py-16 px-6 max-w-7xl mx-auto w-full border-t-4 border-black">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
+            <div>
+                <span class="bg-[#FF6B6B] text-white font-bold text-xs uppercase px-3 py-1 border-2 border-black inline-block mb-2 shadow-[2px_2px_0px_0px_#000]">Área de alumno</span>
+                <h2 class="text-3xl font-bold uppercase">Mis cursos y progreso</h2>
+            </div>
+            <button type="button" id="btn-crear-curso" style="display: none;" onclick="abrirModal('modal-admin'); prepararCreacionCurso();" class="brutal-btn bg-[#FFD93D] px-4 py-2 text-xs font-bold uppercase flex items-center gap-1">
+                <i class="ph-bold ph-plus-circle text-base"></i> Crear nuevo curso
+            </button>
+        </div>
+        <div id="cursos-container" class="grid grid-cols-1 lg:grid-cols-3 gap-6"></div>
+    </section>
+
+    <div class="divisor divisor-rio" aria-hidden="true"></div>
+
+    <!-- 4. ECOSISTEMA DE SOFTWARE -->
+    <section id="software" class="py-16 px-6 bg-[#FFE600] border-t-4 border-black">
+        <div class="max-w-7xl mx-auto text-center">
+            <h2 class="text-3xl font-bold uppercase mb-4">Ecosistema de software</h2>
+            <p class="text-xs font-bold uppercase mb-8 text-slate-800">Haz clic en cualquier panel para ver su funcionamiento:</p>
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+                <div data-software="Photoshop" class="software-card brutal-card bg-white p-4 font-bold text-center cursor-pointer hover:bg-[#FFFDF7] transition">Photoshop</div>
+                <div data-software="Illustrator" class="software-card brutal-card bg-white p-4 font-bold text-center cursor-pointer hover:bg-[#FFFDF7] transition">Illustrator</div>
+                <div data-software="Figma" class="software-card brutal-card bg-white p-4 font-bold text-center cursor-pointer hover:bg-[#FFFDF7] transition">Figma</div>
+                <div data-software="Premiere" class="software-card brutal-card bg-white p-4 font-bold text-center cursor-pointer hover:bg-[#FFFDF7] transition">Premiere</div>
+                <div data-software="After Effects" class="software-card brutal-card bg-white p-4 font-bold text-center cursor-pointer hover:bg-[#FFFDF7] transition">After Effects</div>
+                <div data-software="Canva Pro" class="software-card brutal-card bg-white p-4 font-bold text-center cursor-pointer hover:bg-[#FFFDF7] transition">Canva Pro</div>
+            </div>
+        </div>
+    </section>
+
+    <div class="divisor divisor-rio" aria-hidden="true"></div>
+
+    <!-- 5. METODOLOGÍA DE ESTUDIO -->
+    <section id="metodologia" class="py-16 px-6 max-w-7xl mx-auto w-full border-t-4 border-black">
+        <h2 class="text-3xl font-bold uppercase mb-8 text-center">Metodología de estudio</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="brutal-card bg-white p-6" data-metodo="proyectos" role="button" tabindex="0">
+                <h3 class="font-bold text-lg mb-2">1. Proyectos reales</h3>
+                <p class="text-xs">Ejercicios prácticos con entregables de nivel profesional.</p>
+            </div>
+            <div class="brutal-card bg-white p-6" data-metodo="kanban" role="button" tabindex="0">
+                <h3 class="font-bold text-lg mb-2">2. Tablero Kanban</h3>
+                <p class="text-xs">Seguimiento de tareas y revisiones en nuestro sistema LMS.</p>
+            </div>
+            <div class="brutal-card bg-white p-6" data-metodo="certificado" role="button" tabindex="0">
+                <h3 class="font-bold text-lg mb-2">3. Certificado</h3>
+                <p class="text-xs">Acredita tus habilidades técnicas al finalizar cada módulo.</p>
+            </div>
+        </div>
+    </section>
+
+        <div class="divisor divisor-rio" aria-hidden="true"></div>
+
+    <!-- 9. PREGUNTAS FRECUENTES -->
+    <section id="faq" class="py-16 px-6 max-w-7xl mx-auto w-full border-t-4 border-black">
+        <div class="text-center mb-10">
+            <span class="bg-[#FF6B6B] text-white font-bold text-xs uppercase px-3 py-1 border-2 border-black inline-block mb-2 shadow-[2px_2px_0px_0px_#000]">Resolvemos tus dudas</span>
+            <h2 class="text-3xl font-bold uppercase">Preguntas frecuentes</h2>
+        </div>
+        <div class="max-w-3xl mx-auto space-y-4">
+            <details class="faq brutal-card bg-white p-6">
+                <summary>¿Necesito experiencia previa?</summary>
+                <p>No. Los cursos arrancan con la interfaz y las herramientas básicas, y avanzan con proyectos prácticos.</p>
+            </details>
+            <details class="faq brutal-card bg-white p-6">
+                <summary>¿Cuánto cuesta cada curso?</summary>
+                <p>Cada programa destacado cuesta $50.000 COP, como se muestra en el catálogo.</p>
+            </details>
+            <details class="faq brutal-card bg-white p-6">
+                <summary>¿Cómo accedo a mis cursos después de inscribirme?</summary>
+                <p>Inicia sesión y entra a “Mis cursos y progreso”: allí aparecen tus lecciones, videos y material.</p>
+            </details>
+            <details class="faq brutal-card bg-white p-6">
+                <summary>¿Puedo retirarme de un curso?</summary>
+                <p>Sí, con el botón “Salir” de tu área de alumno. Revisa nuestros <a href="#" onclick="abrirModal('modal-terminos'); return false;" class="underline font-bold">Términos y condiciones</a> para conocer el derecho de retracto.</p>
+            </details>
+            <details class="faq brutal-card bg-white p-6">
+                <summary>¿Qué programas necesito para practicar?</summary>
+                <p>Necesitas acceso al programa de cada curso (Photoshop, Illustrator o Figma). Consulta en el sitio oficial de cada uno los planes y pruebas disponibles.</p>
+            </details>
+            <details class="faq brutal-card bg-white p-6">
+                <summary>¿Cómo protegen mis datos?</summary>
+                <p>Tratamos tus datos según nuestra <a href="#" onclick="abrirModal('modal-datos'); return false;" class="underline font-bold">Política de tratamiento de datos</a>. Puedes cambiar tus preferencias de cookies en cualquier momento.</p>
+            </details>
+        </div>
+    </section>
+
+    <div class="divisor divisor-rio" aria-hidden="true"></div>
+
+    <!-- 10. CONTACTO -->
+    <section id="contacto" class="py-16 px-6 max-w-7xl mx-auto w-full border-t-4 border-black">
+        <div class="text-center max-w-2xl mx-auto">
+            <span class="bg-[#FFE600] text-black font-bold text-xs uppercase px-3 py-1 border-2 border-black inline-block mb-4">Empieza hoy</span>
+            <h2 class="text-3xl md:text-5xl font-bold uppercase mb-4">¿Listo para diseñar?</h2>
+            <p class="text-base font-medium mb-8">Elige tu primer curso o cuéntanos qué quieres aprender y te orientamos.</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <button type="button" onclick="abrirModal('modal-info')" class="brutal-btn bg-[#FFE600] text-black font-bold text-base px-8 py-4">Quiero más información</button>
+                <a href="#cursos" class="brutal-btn bg-white text-black font-bold text-base px-8 py-4 inline-block">Ver los cursos</a>
+            </div>
+            <p class="text-sm font-medium mt-8 opacity-80">O escríbenos a <span data-legal="correo"></span></p>
+        </div>
+    </section>
+
+    <footer class="pie">
+        <div class="pie-fila">
+            <div>
+                <strong class="pie-marca">LCM Visuals</strong>
+                <p>Cursos de diseño gráfico con proyectos reales.</p>
+            </div>
+            <nav class="pie-enlaces" aria-label="Información legal">
+                <a href="#" onclick="abrirModal('modal-terminos'); return false;">Términos y condiciones</a>
+                <a href="#" onclick="abrirModal('modal-datos'); return false;">Tratamiento de datos</a>
+                <a href="#" onclick="abrirModal('modal-cookies'); return false;">Preferencias de cookies</a>
+            </nav>
+        </div>
+        <p class="pie-pequeno">© 2026 LCM Visuals. Contacto: <span data-legal="correo"></span></p>
+    </footer>
+
+    <!-- MODALES -->
+    <div id="modal-nuevo-lead" data-clarity-mask="True" style="display: none;" class="fixed inset-0 bg-black/70 z-50 items-center justify-center p-4">
+        <div class="brutal-card bg-white p-6 w-full max-w-md text-black relative">
+            <div class="flex justify-between items-center mb-4 pb-2 border-b-2 border-black">
+                <h3 class="font-bold text-base uppercase">Agregar nuevo contacto al CRM</h3>
+                <button type="button" onclick="cerrarModal('modal-nuevo-lead')" class="font-bold text-lg">✕</button>
+            </div>
+            <form onsubmit="guardarNuevoLead(event)" class="space-y-3">
+                <input type="text" id="lead-nombre" required placeholder="Nombre completo" class="border-2 border-black p-2 w-full text-xs font-medium bg-white">
+                <input type="email" id="lead-email" required placeholder="Correo electrónico" class="border-2 border-black p-2 w-full text-xs font-medium bg-white">
+                <input type="tel" id="lead-tel" required placeholder="Teléfono" class="border-2 border-black p-2 w-full text-xs font-medium bg-white">
+                <select id="lead-curso" required class="border-2 border-black p-2 w-full text-xs font-bold bg-white">
+                    <option value="Adobe Photoshop">Adobe Photoshop</option>
+                    <option value="Adobe Illustrator">Adobe Illustrator</option>
+                    <option value="Figma UI/UX">Figma UI/UX</option>
+                </select>
+                <select id="lead-origen" required class="border-2 border-black p-2 w-full text-xs font-bold bg-white">
+                    <option value="Formulario Web">Formulario Web</option>
+                    <option value="Campaña Ads">Campaña Ads</option>
+                    <option value="Referido">Referido</option>
+                    <option value="Registro Directo">Registro Directo</option>
+                </select>
+                <select id="lead-etapa" required class="border-2 border-black p-2 w-full text-xs font-bold bg-white">
+                    <option value="Lead">Lead</option>
+                    <option value="Interesado">Interesado</option>
+                    <option value="Inscrito">Inscrito</option>
+                    <option value="VIP">VIP</option>
+                </select>
+                <label class="aceptar-legal"><input type="checkbox" required><span>Confirmo que el titular autorizó el tratamiento de sus datos según la <a href="#" onclick="abrirModal('modal-datos'); return false;">Política de tratamiento de datos</a> y los <a href="#" onclick="abrirModal('modal-terminos'); return false;">Términos y condiciones</a>.</span></label>
+                <button type="submit" class="brutal-btn bg-[#6BCB77] text-black w-full py-2.5 font-bold uppercase text-xs mt-3">Guardar contacto</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="modal-pasarela" data-clarity-mask="True" style="display: none;" class="fixed inset-0 bg-black/70 z-50 items-center justify-center p-4">
+        <div class="brutal-card bg-white p-6 w-full max-w-md text-black relative">
+            <div class="flex justify-between items-center mb-4 pb-2 border-b-2 border-black">
+                <h3 class="font-bold text-base uppercase">Pasarela de pago segura</h3>
+                <button type="button" onclick="cerrarModal('modal-pasarela')" class="font-bold text-lg">✕</button>
+            </div>
+            <div class="bg-[#FFFDF7] border-2 border-black p-4 mb-4">
+                <p id="pago-curso-titulo" class="text-lg font-bold uppercase text-black mb-2"></p>
+                <div class="flex justify-between items-center pt-2 border-t border-slate-300">
+                    <span class="text-xs font-bold uppercase">Total a pagar:</span>
+                    <span id="pago-curso-monto" class="text-sm font-bold bg-[#6BCB77] px-2 py-1 border-2 border-black"></span>
+                </div>
+            </div>
+            <form onsubmit="procesarPagoInterno(event)" class="space-y-3">
+                <input type="hidden" id="pago-curso-nombre-hidden">
+                <input type="text" required placeholder="Nombre en la tarjeta" class="border-2 border-black p-2 w-full text-xs font-medium bg-white">
+                <input type="text" required placeholder="Número de tarjeta" maxlength="19" class="border-2 border-black p-2 w-full text-xs font-medium bg-white">
+                <div class="grid grid-cols-2 gap-2">
+                    <input type="text" required placeholder="MM/AA" maxlength="5" class="border-2 border-black p-2 w-full text-xs font-medium bg-white">
+                    <input type="password" required placeholder="CVV" maxlength="4" class="border-2 border-black p-2 w-full text-xs font-medium bg-white">
+                </div>
+                <label class="aceptar-legal"><input type="checkbox" required><span>Acepto los <a href="#" onclick="abrirModal('modal-terminos'); return false;">Términos y condiciones</a>, incluido el derecho de retracto, y la <a href="#" onclick="abrirModal('modal-datos'); return false;">Política de tratamiento de datos</a>.</span></label>
+                <button type="submit" class="brutal-btn bg-[#6BCB77] text-black w-full py-3 font-bold uppercase text-xs mt-4">Confirmar pago</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="modal-software" style="display: none;" class="fixed inset-0 bg-black/60 z-50 items-center justify-center p-4">
+        <div class="brutal-card bg-white p-6 w-full max-w-lg text-black relative">
+            <div class="flex justify-between items-center mb-4 pb-2 border-b-2 border-black">
+                <h3 id="software-modal-title" class="font-bold text-xl uppercase tracking-wider">SOFTWARE</h3>
+                <button type="button" onclick="cerrarModal('modal-software')" class="brutal-btn bg-white px-2 py-1 font-bold text-sm">✕</button>
+            </div>
+            <p id="software-modal-desc" class="text-sm font-medium mb-6 leading-relaxed bg-[#FFFDF7] p-4 border-2 border-black"></p>
+            <div class="flex justify-end">
+                <button type="button" onclick="cerrarModal('modal-software')" class="brutal-btn bg-[#6BCB77] px-6 py-2.5 font-bold uppercase text-xs">Entendido</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-admin" data-clarity-mask="True" style="display: none;" class="fixed inset-0 bg-black/70 z-50 items-center justify-center p-4 overflow-y-auto">
+        <div class="brutal-card bg-[#FFFDF7] p-6 w-full max-w-2xl my-8 text-black relative">
+            <div class="flex justify-between items-center mb-6 pb-3 border-b-4 border-black">
+                <h3 id="admin-modal-title" class="font-bold text-xl uppercase tracking-wider">// CREAR NUEVO CURSO</h3>
+                <button type="button" onclick="cerrarModal('modal-admin')" class="brutal-btn bg-white px-2 py-1 font-bold text-sm">✕</button>
+            </div>
+            <form id="form-curso" onsubmit="guardarCurso(event)" class="space-y-4">
+                <input type="hidden" id="curso-id">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <input type="text" id="curso-titulo" required placeholder="Título del curso" class="w-full border-2 border-black p-2.5 text-sm font-medium bg-white">
+                    <input type="text" id="curso-badge" required placeholder="Badge (Ej: PS)" class="w-full border-2 border-black p-2.5 text-sm font-medium bg-white">
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <select id="curso-color" required class="w-full border-2 border-black p-2.5 text-sm font-bold bg-white">
+                        <option value="#FFD93D">Amarillo</option>
+                        <option value="#FF6B6B">Rojo</option>
+                        <option value="#4D96FF">Azul</option>
+                        <option value="#6BCB77">Verde</option>
+                    </select>
+                    <input type="text" id="curso-duracion" required placeholder="Duración (Ej: 24 Horas)" class="w-full border-2 border-black p-2.5 text-sm font-medium bg-white">
+                </div>
+                <input type="text" id="curso-inscritos" placeholder="Alumnos inscritos (separados por coma)" class="w-full border-2 border-black p-2.5 text-sm font-medium bg-white">
+                <div class="border-t-2 border-black pt-4 mt-4">
+                    <div class="flex justify-between items-center mb-3">
+                        <label class="text-xs font-bold uppercase">Lecciones y recursos</label>
+                        <button type="button" onclick="agregarCampoLeccion()" class="brutal-btn bg-[#FFE600] px-3 py-1 text-[11px] font-bold uppercase">+ Agregar lección</button>
+                    </div>
+                    <div id="lecciones-wrapper" class="space-y-3 max-h-60 overflow-y-auto p-2 border-2 border-black bg-white"></div>
+                </div>
+                <div class="flex justify-end gap-3 pt-4 border-t-2 border-black mt-6">
+                    <button type="button" onclick="cerrarModal('modal-admin')" class="brutal-btn bg-white font-bold text-xs uppercase px-4 py-2.5">Cancelar</button>
+                    <button type="submit" class="brutal-btn bg-[#6BCB77] text-black font-bold text-xs uppercase px-6 py-2.5">Guardar curso</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="modal-info" data-clarity-mask="True" style="display: none;" class="fixed inset-0 bg-black/60 z-50 items-center justify-center p-4">
+        <div class="brutal-card bg-[#FFE600] p-6 w-full max-w-lg text-black relative">
+            <div class="flex justify-between items-center mb-6 pb-3 border-b-4 border-black">
+                <h3 class="font-bold text-xl uppercase tracking-wider">Más información</h3>
+                <button type="button" onclick="cerrarModal('modal-info')" class="brutal-btn bg-white px-2 py-1 font-bold text-sm">✕</button>
+            </div>
+            <form onsubmit="procesarFormularioInfo(event)" class="space-y-4">
+                <input type="text" id="info-nombre" required placeholder="Nombre completo" class="w-full border-2 border-black p-2.5 text-sm font-medium bg-white">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <input type="email" id="info-email" required placeholder="Correo electrónico" class="w-full border-2 border-black p-2.5 text-sm font-medium bg-white">
+                    <input type="tel" id="info-tel" required placeholder="Teléfono" class="w-full border-2 border-black p-2.5 text-sm font-medium bg-white">
+                </div>
+                <select id="info-curso" required class="w-full border-2 border-black p-2.5 text-sm font-bold bg-white">
+                    <option value="Adobe Photoshop">Adobe Photoshop</option>
+                    <option value="Adobe Illustrator">Adobe Illustrator</option>
+                    <option value="Figma UI/UX">Figma UI/UX</option>
+                </select>
+                <label class="aceptar-legal"><input type="checkbox" required><span>He leído y acepto la <a href="#" onclick="abrirModal('modal-datos'); return false;">Política de tratamiento de datos</a> y los <a href="#" onclick="abrirModal('modal-terminos'); return false;">Términos y condiciones</a>. Autorizo el tratamiento de mis datos personales.</span></label>
+                <div class="flex justify-end gap-3 pt-3 border-t-2 border-black">
+                    <button type="button" onclick="cerrarModal('modal-info')" class="brutal-btn bg-white text-black font-bold text-xs uppercase px-4 py-2.5">Cancelar</button>
+                    <button type="submit" class="brutal-btn bg-[#6BCB77] text-black font-bold text-xs uppercase px-6 py-2.5">Enviar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="modal-login" data-clarity-mask="True" style="display: none;" class="fixed inset-0 bg-black/60 z-50 items-center justify-center p-4">
+        <div class="brutal-card bg-white p-6 w-full max-w-md">
+            <div class="flex justify-between items-center mb-4 pb-2 border-b-2 border-black">
+                <h3 class="font-bold text-lg uppercase">Iniciar sesión</h3>
+                <button type="button" onclick="cerrarModal('modal-login')" class="font-bold text-lg">✕</button>
+            </div>
+            <form onsubmit="procesarLogin(event)">
+                <input type="email" id="login-email" required placeholder="Correo" class="border-2 border-black p-2 w-full mb-3 text-sm font-medium bg-white">
+                <input type="password" id="login-password" required placeholder="Contraseña" class="border-2 border-black p-2 w-full mb-4 text-sm font-medium bg-white">
+                <button type="submit" class="brutal-btn bg-[#6BCB77] text-black w-full py-2.5 font-bold uppercase text-xs mb-3">Entrar</button>
+                <p class="text-[10px] text-center mb-3 aceptar-nota">Al continuar aceptas la <a href="#" onclick="abrirModal('modal-datos'); return false;">Política de tratamiento de datos</a> y los <a href="#" onclick="abrirModal('modal-terminos'); return false;">Términos y condiciones</a>.</p>
+            </form>
+            <div class="pt-3 border-t-2 border-black bg-[#FFFDF7] p-3 border-2 border-black">
+                <span class="text-[10px] font-bold uppercase block mb-2 text-center text-slate-700">Credenciales de prueba</span>
+                <div class="grid grid-cols-2 gap-2">
+                    <button type="button" onclick="llenarCredenciales('comprador')" class="brutal-btn bg-[#FFD93D] text-black text-[10px] font-bold py-1.5 px-2 uppercase">👤 Comprador</button>
+                    <button type="button" onclick="llenarCredenciales('vendedor')" class="brutal-btn bg-[#6BCB77] text-black text-[10px] font-bold py-1.5 px-2 uppercase">🏷️ Admin</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-register" data-clarity-mask="True" style="display: none;" class="fixed inset-0 bg-black/60 z-50 items-center justify-center p-4">
+        <div class="brutal-card bg-white p-6 w-full max-w-md">
+            <div class="flex justify-between items-center mb-4 pb-2 border-b-2 border-black">
+                <h3 class="font-bold text-lg uppercase">Crear cuenta</h3>
+                <button type="button" onclick="cerrarModal('modal-register')" class="font-bold text-lg">✕</button>
+            </div>
+            <form onsubmit="procesarRegistro(event)">
+                <input type="text" id="reg-name" required placeholder="Nombre completo" class="border-2 border-black p-2 w-full mb-3 text-sm font-medium bg-white">
+                <input type="email" id="reg-email" required placeholder="Correo" class="border-2 border-black p-2 w-full mb-3 text-sm font-medium bg-white">
+                <input type="password" id="reg-password" required placeholder="Contraseña" class="border-2 border-black p-2 w-full mb-4 text-sm font-medium bg-white">
+                <label class="aceptar-legal"><input type="checkbox" required><span>He leído y acepto la <a href="#" onclick="abrirModal('modal-datos'); return false;">Política de tratamiento de datos</a> y los <a href="#" onclick="abrirModal('modal-terminos'); return false;">Términos y condiciones</a>. Autorizo el tratamiento de mis datos personales.</span></label>
+                <button type="submit" class="brutal-btn bg-[#FF6B6B] text-white w-full py-2.5 font-bold uppercase text-xs">Registrarse</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- AVISO DE COOKIES -->
+    <div id="cookie-banner" style="display: none;" role="dialog" aria-live="polite" aria-label="Aviso de cookies">
+        <div class="cookie-texto">
+            <strong class="text-base">🍪 Usamos cookies</strong>
+            <p class="text-xs font-medium mt-1">Las necesarias mantienen tu sesión, tus cursos y tu progreso. Con tu permiso también usamos cookies de analítica y marketing para mejorar la página. <a href="#" onclick="abrirModal('modal-datos'); return false;" class="underline font-bold">Más información</a>.</p>
+        </div>
+        <div class="cookie-botones">
+            <button type="button" onclick="lcmCookiesElegir('rechazar')" class="brutal-btn bg-white px-4 py-2 text-xs font-bold">Solo necesarias</button>
+            <button type="button" onclick="abrirModal('modal-cookies')" class="brutal-btn bg-[#FFE600] px-4 py-2 text-xs font-bold">Personalizar</button>
+            <button type="button" onclick="lcmCookiesElegir('aceptar')" class="brutal-btn bg-[#15131C] text-white px-4 py-2 text-xs font-bold">Aceptar todas</button>
+        </div>
+    </div>
+
+    <button type="button" id="cookie-reabrir" style="display: none;" onclick="abrirModal('modal-cookies')" aria-label="Preferencias de cookies" title="Preferencias de cookies">🍪</button>
+
+    <div id="modal-cookies" style="display: none;" class="fixed inset-0 bg-black/60 z-50 items-center justify-center p-4">
+        <div class="brutal-card bg-white p-6 w-full max-w-md text-black relative">
+            <div class="flex justify-between items-center mb-4 pb-2 border-b-2 border-black">
+                <h3 class="font-bold text-lg">Preferencias de cookies</h3>
+                <button type="button" onclick="cerrarModal('modal-cookies')" class="font-bold text-lg" aria-label="Cerrar">✕</button>
+            </div>
+            <div class="space-y-3 text-sm">
+                <label class="cookie-fila"><span><strong>Necesarias</strong><small>Sesión, cursos, progreso y CRM. Siempre activas.</small></span><input type="checkbox" checked disabled></label>
+                <label class="cookie-fila"><span><strong>Analítica</strong><small>Google Analytics y Microsoft Clarity: visitas, clics y grabaciones de sesión con datos sensibles enmascarados.</small></span><input type="checkbox" id="ck-analitica"></label>
+                <label class="cookie-fila"><span><strong>Marketing</strong><small>Para mostrarte información de cursos que te interesen.</small></span><input type="checkbox" id="ck-marketing"></label>
+            </div>
+            <div class="flex justify-end gap-3 pt-4 mt-4 border-t-2 border-black">
+                <button type="button" onclick="lcmCookiesElegir('aceptar')" class="brutal-btn bg-white px-4 py-2 text-xs font-bold">Aceptar todas</button>
+                <button type="button" onclick="lcmCookiesElegir('guardar')" class="brutal-btn bg-[#6BCB77] text-black px-5 py-2 text-xs font-bold">Guardar preferencias</button>
+            </div>
+        </div>
+    </div>
+
+        <!-- TEXTOS LEGALES -->
+    <div id="modal-datos" style="display: none;" class="fixed inset-0 bg-black/60 z-50 items-center justify-center p-4">
+        <div class="brutal-card bg-white p-6 w-full max-w-2xl text-black relative">
+            <div class="flex justify-between items-center mb-4 pb-2 border-b-2 border-black">
+                <h3 class="font-bold text-lg">Política de tratamiento de datos personales</h3>
+                <button type="button" onclick="cerrarModal('modal-datos')" class="font-bold text-lg" aria-label="Cerrar">✕</button>
+            </div>
+            <div class="legal-cuerpo">
+                <p><em>Vigente desde el <span data-legal="vigencia"></span>.</em></p>
+                <h4>1. Responsable del tratamiento</h4>
+                <p><span data-legal="razon"></span>, identificado con NIT/C.C. <span data-legal="nit"></span>, con domicilio en <span data-legal="domicilio"></span>, <span data-legal="ciudad"></span>, Colombia. Correo: <span data-legal="correo"></span>. Teléfono: <span data-legal="telefono"></span> (en adelante, “LCM Visuals”).</p>
+                <h4>2. Marco legal</h4>
+                <p>Esta política se rige por el artículo 15 de la Constitución Política, la Ley Estatutaria 1581 de 2012, el Decreto 1377 de 2013 (compilado en el Decreto 1074 de 2015) y las demás normas que los modifiquen o complementen.</p>
+                <h4>3. Datos que recolectamos</h4>
+                <ul>
+                    <li>Datos de contacto: nombre, correo electrónico y teléfono.</li>
+                    <li>Datos de la relación con nosotros: curso de interés, origen del contacto, etapa comercial, cursos inscritos y progreso en las lecciones.</li>
+                    <li>Datos de pago: los procesa la pasarela <span data-legal="pasarela"></span>; LCM Visuals no almacena el número completo de tu tarjeta.</li>
+                    <li>Datos técnicos y de navegación: dirección IP, dispositivo, navegador, páginas visitadas y clics, mediante cookies y herramientas de analítica.</li>
+                </ul>
+                <p>No recolectamos datos sensibles. Este sitio está dirigido a mayores de 18 años; no tratamos datos de menores sin autorización de sus representantes legales.</p>
+                <h4>4. Finalidades</h4>
+                <ul>
+                    <li>Gestionar tu registro, inscripción, acceso a los cursos y seguimiento de tu progreso.</li>
+                    <li>Responder tus solicitudes de información y enviarte correos de bienvenida y comunicaciones sobre el servicio.</li>
+                    <li>Administrar nuestro CRM y hacer seguimiento comercial de contactos y estudiantes.</li>
+                    <li>Enviarte información comercial o promocional, si lo autorizas; puedes oponerte en cualquier momento.</li>
+                    <li>Medir y mejorar el sitio con Google Analytics y Microsoft Clarity, solo con tu consentimiento de cookies de analítica.</li>
+                    <li>Cumplir obligaciones legales, contables y tributarias, y prevenir fraudes.</li>
+                </ul>
+                <h4>5. Autorización</h4>
+                <p>Tratamos tus datos con tu autorización previa, expresa e informada, que otorgas al marcar la casilla de aceptación, registrarte o enviarnos un formulario. Puedes revocarla en cualquier momento, salvo que exista un deber legal o contractual de conservar los datos.</p>
+                <h4>6. Derechos del titular</h4>
+                <ul>
+                    <li>Conocer, actualizar y rectificar tus datos.</li>
+                    <li>Solicitar prueba de la autorización otorgada.</li>
+                    <li>Ser informado del uso que se ha dado a tus datos.</li>
+                    <li>Presentar quejas ante la Superintendencia de Industria y Comercio (SIC) por infracciones a la ley.</li>
+                    <li>Revocar la autorización y/o solicitar la supresión de tus datos cuando no se respeten los principios y garantías legales.</li>
+                    <li>Acceder de forma gratuita a tus datos personales.</li>
+                </ul>
+                <h4>7. Encargados, transmisión y transferencia</h4>
+                <p>Para operar el sitio usamos proveedores que pueden tratar datos por nuestra cuenta: EmailJS (envío de correos), Google LLC (Analytics, Search Console y Fonts), Microsoft (Clarity), servicios de CDN para cargar recursos del sitio (Tailwind, jsDelivr, unpkg) y la pasarela de pagos indicada arriba. Algunos están ubicados fuera de Colombia, incluido Estados Unidos. Con tu autorización, tus datos pueden ser transmitidos o transferidos a ellos solo para las finalidades de esta política.</p>
+                <h4>8. Cookies y tecnologías similares</h4>
+                <p>Usamos cookies necesarias (sesión, cursos, progreso y preferencias), de analítica (Google Analytics y Microsoft Clarity, que puede registrar clics, desplazamientos y grabaciones de sesión con los campos sensibles enmascarados) y de marketing. Solo activamos las de analítica y marketing si las aceptas, y puedes cambiar tu elección cuando quieras desde el botón 🍪 o el enlace “Preferencias de cookies” al final de la página.</p>
+                <h4>9. Seguridad</h4>
+                <p>Adoptamos medidas técnicas, humanas y administrativas razonables para proteger tus datos contra pérdida, acceso no autorizado o uso indebido. Ningún sistema es completamente infalible.</p>
+                <h4>10. Consultas y reclamos</h4>
+                <p>Para ejercer tus derechos escribe a <span data-legal="correo"></span>, indicando tu identificación, la descripción de tu solicitud, tu dirección de contacto y los documentos que quieras hacer valer. Las consultas se responden en máximo 10 días hábiles, prorrogables por 5 más. Los reclamos se resuelven en máximo 15 días hábiles, prorrogables por hasta 8 más. Solo puedes acudir a la SIC después de agotar este trámite con nosotros.</p>
+                <h4>11. Vigencia y cambios</h4>
+                <p>Conservaremos tus datos mientras exista la relación con nosotros y durante el tiempo que exijan las normas aplicables. Si hacemos cambios sustanciales a esta política, te lo informaremos en el sitio o por correo electrónico.</p>
+            </div>
+            <div class="flex justify-end pt-4 mt-4 border-t-2 border-black">
+                <button type="button" onclick="cerrarModal('modal-datos')" class="brutal-btn bg-[#6BCB77] text-black px-5 py-2 text-xs font-bold">Entendido</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-terminos" style="display: none;" class="fixed inset-0 bg-black/60 z-50 items-center justify-center p-4">
+        <div class="brutal-card bg-white p-6 w-full max-w-2xl text-black relative">
+            <div class="flex justify-between items-center mb-4 pb-2 border-b-2 border-black">
+                <h3 class="font-bold text-lg">Términos y condiciones</h3>
+                <button type="button" onclick="cerrarModal('modal-terminos')" class="font-bold text-lg" aria-label="Cerrar">✕</button>
+            </div>
+            <div class="legal-cuerpo">
+                <p><em>Última actualización: <span data-legal="vigencia"></span>.</em></p>
+                <h4>1. Quiénes somos y aceptación</h4>
+                <p>Este sitio es operado por <span data-legal="razon"></span> (NIT/C.C. <span data-legal="nit"></span>), en adelante “LCM Visuals”. Al navegar, registrarte o inscribirte en un curso aceptas estos términos. Si no estás de acuerdo, no uses el sitio.</p>
+                <h4>2. Servicio</h4>
+                <p>LCM Visuals ofrece cursos en línea de diseño gráfico (por ejemplo Adobe Photoshop, Adobe Illustrator y Figma UI/UX), con lecciones, videos y material descargable, y un área de alumno para seguir tu progreso.</p>
+                <h4>3. Registro y cuenta</h4>
+                <p>Debes ser mayor de 18 años y darnos información veraz. Tu cuenta es personal e intransferible, y eres responsable de la actividad realizada con ella. Avísanos de inmediato si sospechas un uso no autorizado.</p>
+                <h4>4. Precios, inscripción y pago</h4>
+                <p>Los precios se muestran en pesos colombianos (COP) y pueden cambiar sin afectar las inscripciones ya pagadas. Los pagos se procesan a través de <span data-legal="pasarela"></span>, un tercero independiente. Recibirás una confirmación por correo electrónico al completar la inscripción.</p>
+                <h4>5. Derecho de retracto</h4>
+                <p>En las compras a distancia puedes ejercer el derecho de retracto dentro de los cinco (5) días hábiles siguientes a la celebración del contrato, conforme al artículo 47 de la Ley 1480 de 2011 y sus modificaciones, escribiendo a <span data-legal="correo"></span>. El reembolso se hará dentro del plazo legal. El retracto no aplica en los casos exceptuados por la ley, por ejemplo cuando la prestación del servicio haya comenzado con tu acuerdo.</p>
+                <h4>6. Cancelación de la inscripción</h4>
+                <p>Puedes retirarte de un curso desde tu área de alumno. Retirarte pierde el acceso al curso y no genera reembolso automático, sin perjuicio de tus derechos legales como consumidor.</p>
+                <h4>7. Propiedad intelectual</h4>
+                <p>Los contenidos del sitio y de los cursos (videos, textos, material, marca y diseño) pertenecen a LCM Visuals o a sus licenciantes. Te damos una licencia personal, limitada, no exclusiva y no transferible para verlos con fines de aprendizaje. Queda prohibido copiarlos, redistribuirlos, venderlos o compartir tu acceso. Adobe, Photoshop, Illustrator, Figma y otras marcas pertenecen a sus titulares; LCM Visuals no está afiliada a ellos.</p>
+                <h4>8. Uso aceptable</h4>
+                <p>No puedes usar el sitio para vulnerar su seguridad, extraer contenido de forma automatizada, suplantar a otras personas, subir contenido ilícito o dañino, ni interferir con su funcionamiento.</p>
+                <h4>9. Contenido y enlaces de terceros</h4>
+                <p>Algunas lecciones enlazan videos o materiales alojados por terceros (por ejemplo YouTube). No controlamos esos sitios ni respondemos por su contenido o disponibilidad.</p>
+                <h4>10. Certificados y resultados</h4>
+                <p>Los certificados acreditan tu participación y cumplimiento de los módulos; no son un título de educación formal. No garantizamos resultados laborales o económicos específicos.</p>
+                <h4>11. Disponibilidad y responsabilidad</h4>
+                <p>Hacemos esfuerzos razonables para mantener el sitio disponible, pero puede haber interrupciones por mantenimiento o causas ajenas. En la medida permitida por la ley, LCM Visuals no responde por daños indirectos derivados del uso del sitio, sin afectar los derechos irrenunciables del consumidor ni la garantía legal.</p>
+                <h4>12. Datos personales y cookies</h4>
+                <p>Tratamos tus datos conforme a nuestra <a href="#" onclick="abrirModal('modal-datos'); return false;">Política de tratamiento de datos personales</a>. Puedes gestionar tus cookies desde el botón 🍪 del sitio.</p>
+                <h4>13. Cambios</h4>
+                <p>Podemos actualizar estos términos. Publicaremos la versión vigente en el sitio con su fecha de actualización; si continúas usándolo, entendemos que la aceptas.</p>
+                <h4>14. Peticiones, quejas y reclamos</h4>
+                <p>Escríbenos a <span data-legal="correo"></span> o llama al <span data-legal="telefono"></span>. También puedes acudir a la Superintendencia de Industria y Comercio.</p>
+                <h4>15. Ley aplicable</h4>
+                <p>Estos términos se rigen por las leyes de la República de Colombia. Las controversias se someterán a las autoridades competentes en <span data-legal="ciudad"></span>, sin perjuicio de las competencias de la SIC en materia de consumo.</p>
+            </div>
+            <div class="flex justify-end pt-4 mt-4 border-t-2 border-black">
+                <button type="button" onclick="cerrarModal('modal-terminos')" class="brutal-btn bg-[#6BCB77] text-black px-5 py-2 text-xs font-bold">Entendido</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- LÓGICA JAVASCRIPT -->
+    <script>
+        const ADMIN_EMAIL = "raygnik2000@gmail.com";
+
+        const infoSoftware = {
+            "Photoshop": "Adobe Photoshop es el estándar de la industria para la edición de imágenes rasterizadas, retoque fotográfico digital, fotomontajes complejos y pintura digital.",
+            "Illustrator": "Adobe Illustrator es el programa líder en diseño vectorial. Permite crear gráficos totalmente escalables sin pérdida de calidad.",
+            "Figma": "Figma es una herramienta de diseño de interfaces de usuario (UI/UX) y prototipado interactivo basada en la nube.",
+            "Premiere": "Adobe Premiere Pro es un software profesional de edición y postproducción de video.",
+            "After Effects": "Adobe After Effects está enfocado en la creación de gráficos en movimiento y efectos visuales avanzados.",
+            "Canva Pro": "Canva Pro es una plataforma de diseño gráfico en línea intuitiva para la creación ágil de piezas visuales."
+        };
+
+        function abrirModal(id) {
+            const modal = document.getElementById(id);
+            if (modal) modal.style.display = 'flex';
+        }
+
+        function cerrarModal(id) {
+            const modal = document.getElementById(id);
+            if (modal) modal.style.display = 'none';
+        }
+
+        function mostrarInfoSoftware(nombre) {
+            const tituloModal = document.getElementById('software-modal-title');
+            const descModal = document.getElementById('software-modal-desc');
+            if (tituloModal) tituloModal.innerText = "// " + nombre.toUpperCase();
+            if (descModal) descModal.innerText = infoSoftware[nombre] || "Información detallada no disponible.";
+            abrirModal('modal-software');
+        }
+
+        function llenarCredenciales(tipo) {
+            const emailInput = document.getElementById('login-email');
+            const passInput = document.getElementById('login-password');
+            if (tipo === 'comprador') {
+                if (emailInput) emailInput.value = 'comprador@prueba.com';
+                if (passInput) passInput.value = '123456';
+            } else if (tipo === 'vendedor') {
+                if (emailInput) emailInput.value = ADMIN_EMAIL;
+                if (passInput) passInput.value = '123456';
+            }
+        }
+
+        // --- ENVÍO DE CORREO REAL CON EMAILJS ---
+        function enviarCorreoBienvenida(nombre, email, cursoInteres) {
+            const templateParams = {
+                to_name: nombre,
+                to_email: email,
+                curso_interes: cursoInteres || "Adobe Photoshop"
+            };
+
+            emailjs.send('service_58sum4w', 'template_8h3m0w2', templateParams)
+                .then(function(response) {
+                    console.log('¡Correo enviado con éxito a la bandeja!', response.status, response.text);
+                }, function(error) {
+                    console.error('Error al enviar el correo:', error);
+                });
+        }
+
+        // --- SISTEMA CRM DE LEADS ---
+        let crmLeads = [];
+        try {
+            crmLeads = JSON.parse(localStorage.getItem('lcm_crm_leads')) || [];
+        } catch (e) {
+            crmLeads = [];
+        }
+
+        if (crmLeads.length === 0) {
+            crmLeads = [
+                { id: "1", nombre: "Carlos Mendoza", email: "comprador@prueba.com", telefono: "+57 300 111 2233", curso: "Adobe Photoshop", origen: "Registro Directo", etapa: "Inscrito" },
+                { id: "2", nombre: "Lucía Gómez", email: "lucia@prueba.com", telefono: "+57 310 222 3344", curso: "Figma UI/UX", origen: "Formulario Web", etapa: "Interesado" },
+                { id: "3", nombre: "Mateo Rincón", email: "mateo@prueba.com", telefono: "+57 320 333 4455", curso: "Adobe Illustrator", origen: "Campaña Ads", etapa: "Lead" }
+            ];
+            localStorage.setItem('lcm_crm_leads', JSON.stringify(crmLeads));
+        }
+
+        function guardarLeadsStorage() {
+            localStorage.setItem('lcm_crm_leads', JSON.stringify(crmLeads));
+            renderizarCRM();
+        }
+
+        function registrarLeadAutomatico(nombre, email, telefono, curso, origen, etapa = "Lead") {
+            const emailTrim = email.toLowerCase().trim();
+            const existe = crmLeads.find(l => l.email.toLowerCase().trim() === emailTrim);
+            if (!existe) {
+                crmLeads.push({
+                    id: Date.now().toString(),
+                    nombre: nombre.toUpperCase(),
+                    email: emailTrim,
+                    telefono: telefono || "N/A",
+                    curso: curso || "Adobe Photoshop",
+                    origen: origen,
+                    etapa: etapa
+                });
+                guardarLeadsStorage();
+                enviarCorreoBienvenida(nombre, emailTrim, curso);
+            }
+        }
+
+        function guardarNuevoLead(e) {
+            e.preventDefault();
+            const nombre = document.getElementById('lead-nombre').value;
+            const email = document.getElementById('lead-email').value;
+            const tel = document.getElementById('lead-tel').value;
+            const curso = document.getElementById('lead-curso').value;
+            const origen = document.getElementById('lead-origen').value;
+            const etapa = document.getElementById('lead-etapa').value;
+
+            registrarLeadAutomatico(nombre, email, tel, curso, origen, etapa);
+            cerrarModal('modal-nuevo-lead');
+            alert(`¡Contacto añadido al CRM con éxito!\n✉️ Correo automático de bienvenida enviado a ${email}.`);
+            document.getElementById('lead-nombre').value = '';
+            document.getElementById('lead-email').value = '';
+            document.getElementById('lead-tel').value = '';
+        }
+
+        function cambiarEtapaLead(id, nuevaEtapa) {
+            const lead = crmLeads.find(l => l.id === id);
+            if (lead) {
+                lead.etapa = nuevaEtapa;
+                guardarLeadsStorage();
+            }
+        }
+
+        function eliminarLead(id) {
+            if (confirm("¿Deseas eliminar este contacto del CRM?")) {
+                crmLeads = crmLeads.filter(l => l.id !== id);
+                guardarLeadsStorage();
+            }
+        }
+
+        function filtrarCRM() {
+            renderizarCRM();
+        }
+
+        function renderizarCRM() {
+            const tbody = document.getElementById('crm-tabla-body');
+            if (!tbody) return;
+            tbody.innerHTML = '';
+
+            const textoBusqueda = document.getElementById('crm-search')?.value.toLowerCase().trim() || '';
+            const filtroEtapa = document.getElementById('crm-filtro-etapa')?.value || '';
+            const filtroCurso = document.getElementById('crm-filtro-curso')?.value || '';
+            const filtroOrigen = document.getElementById('crm-filtro-origen')?.value || '';
+
+            const leadsFiltrados = crmLeads.filter(lead => {
+                const coincideTexto = lead.nombre.toLowerCase().includes(textoBusqueda) || lead.email.toLowerCase().includes(textoBusqueda);
+                const coincideEtapa = filtroEtapa === '' || lead.etapa === filtroEtapa;
+                const coincideCurso = filtroCurso === '' || lead.curso === filtroCurso;
+                const coincideOrigen = filtroOrigen === '' || lead.origen === filtroOrigen;
+                return coincideTexto && coincideEtapa && coincideCurso && coincideOrigen;
+            });
+
+            if (leadsFiltrados.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="7" class="p-4 text-center text-xs font-bold text-slate-500">No se encontraron contactos con los filtros seleccionados.</td></tr>`;
+                return;
+            }
+
+            leadsFiltrados.forEach(lead => {
+                const tr = document.createElement('tr');
+                tr.className = "hover:bg-[#FFFDF7]";
+                tr.innerHTML = `
+                    <td class="p-3 border-r-2 border-black font-bold">${lead.nombre}</td>
+                    <td class="p-3 border-r-2 border-black">${lead.email}</td>
+                    <td class="p-3 border-r-2 border-black">${lead.telefono}</td>
+                    <td class="p-3 border-r-2 border-black"><span class="bg-[#FFE600] px-1.5 py-0.5 border border-black">${lead.curso}</span></td>
+                    <td class="p-3 border-r-2 border-black font-mono text-[11px]">${lead.origen}</td>
+                    <td class="p-3 border-r-2 border-black">
+                        <select onchange="cambiarEtapaLead('${lead.id}', this.value)" class="border-2 border-black p-1 text-xs font-bold bg-white focus:outline-none">
+                            <option value="Lead" ${lead.etapa === 'Lead' ? 'selected' : ''}>Lead</option>
+                            <option value="Interesado" ${lead.etapa === 'Interesado' ? 'selected' : ''}>Interesado</option>
+                            <option value="Inscrito" ${lead.etapa === 'Inscrito' ? 'selected' : ''}>Inscrito</option>
+                            <option value="VIP" ${lead.etapa === 'VIP' ? 'selected' : ''}>VIP</option>
+                        </select>
+                    </td>
+                    <td class="p-3 text-center">
+                        <button type="button" onclick="eliminarLead('${lead.id}')" class="brutal-btn bg-[#FF6B6B] text-white px-2 py-1 text-[10px] font-bold">🗑️</button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function abrirPasarelaPago(nombreCurso, precioCurso) {
+            if (!usuarioActual || !usuarioActual.email) {
+                alert("Por favor, inicia sesión antes de realizar la inscripción.");
+                abrirModal('modal-login');
+                return;
+            }
+            document.getElementById('pago-curso-titulo').innerText = nombreCurso;
+            document.getElementById('pago-curso-monto').innerText = "$" + precioCurso.toLocaleString() + " COP";
+            document.getElementById('pago-curso-nombre-hidden').value = nombreCurso;
+            abrirModal('modal-pasarela');
+        }
+
+        function procesarPagoInterno(e) {
+            e.preventDefault();
+            const nombreCurso = document.getElementById('pago-curso-nombre-hidden').value;
+            inscribirUsuarioLocal(nombreCurso);
+            registrarLeadAutomatico(usuarioActual.nombre, usuarioActual.email, "+57 300 000 0000", nombreCurso, "Pasarela de Pago", "Inscrito");
+            cerrarModal('modal-pasarela');
+            alert(`¡Pago simulado con éxito! Ya estás inscrito en: ${nombreCurso}\n✉️ Correo de bienvenida enviado a ${usuarioActual.email}`);
+        }
+
+        function procesarFormularioInfo(e) {
+            e.preventDefault();
+            const nombre = document.getElementById('info-nombre').value;
+            const email = document.getElementById('info-email').value;
+            const tel = document.getElementById('info-tel').value;
+            const curso = document.getElementById('info-curso').value;
+            registrarLeadAutomatico(nombre, email, tel, curso, "Formulario Web", "Interesado");
+            cerrarModal('modal-info');
+            alert(`¡Solicitud enviada con éxito! Te hemos registrado en nuestro CRM.\n✉️ Correo de bienvenida enviado a ${email}`);
+        }
+
+        function inscribirUsuarioLocal(nombreCurso) {
+            if (!usuarioActual || !usuarioActual.email) return;
+            const cursoObj = cursos.find(c => c.titulo.toLowerCase() === nombreCurso.toLowerCase());
+            if (cursoObj) {
+                if (!cursoObj.inscritos) cursoObj.inscritos = [];
+                const emailTrim = usuarioActual.email.toLowerCase().trim();
+                if (!cursoObj.inscritos.map(e => e.toLowerCase().trim()).includes(emailTrim)) {
+                    cursoObj.inscritos.push(usuarioActual.email);
+                    guardarEnStorage();
+                }
+            }
+        }
+
+        function salirDeCurso(cursoId) {
+            if (!usuarioActual || !usuarioActual.email) return;
+            const cursoObj = cursos.find(c => c.id === cursoId);
+            if (cursoObj && cursoObj.inscritos) {
+                const emailTrim = usuarioActual.email.toLowerCase().trim();
+                cursoObj.inscritos = cursoObj.inscritos.filter(e => e.toLowerCase().trim() !== emailTrim);
+                guardarEnStorage();
+                alert("Has cancelado tu inscripción a este curso.");
+            }
+        }
+
+        let usuarioActual = null;
+        try {
+            usuarioActual = JSON.parse(localStorage.getItem('lcm_user')) || null;
+        } catch (e) {
+            usuarioActual = null;
+        }
+
+        function esAdministrador() {
+            return usuarioActual && usuarioActual.email && usuarioActual.email.toLowerCase() === ADMIN_EMAIL.toLowerCase();
+        }
+
+        function actualizarUIAutenticacion() {
+            const guestButtons = document.getElementById('auth-guest-buttons');
+            const userButtons = document.getElementById('auth-user-buttons');
+            const userDisplayName = document.getElementById('user-display-name');
+            const btnPanelAdmin = document.getElementById('btn-panel-admin');
+            const btnCrearCurso = document.getElementById('btn-crear-curso');
+
+            if (!guestButtons || !userButtons || !userDisplayName) return;
+
+            if (usuarioActual) {
+                guestButtons.style.display = 'none';
+                userButtons.style.display = 'flex';
+                userDisplayName.innerText = usuarioActual.nombre || 'USUARIO';
+            } else {
+                guestButtons.style.display = 'flex';
+                userButtons.style.display = 'none';
+                userDisplayName.innerText = '';
+            }
+
+            const isAdmin = esAdministrador();
+            if (btnPanelAdmin) btnPanelAdmin.style.display = isAdmin ? 'flex' : 'none';
+            if (btnCrearCurso) btnCrearCurso.style.display = isAdmin ? 'flex' : 'none';
+
+            renderizarCursos();
+            actualizarBotonesInscripcion();
+            renderizarCRM();
+        }
+
+        function procesarLogin(e) {
+            e.preventDefault();
+            const emailInput = document.getElementById('login-email');
+            const email = emailInput ? emailInput.value.trim() : '';
+            const nombre = email.split('@')[0] || 'USUARIO';
+            usuarioActual = { nombre: nombre.toUpperCase(), email: email };
+            localStorage.setItem('lcm_user', JSON.stringify(usuarioActual));
+            registrarLeadAutomatico(usuarioActual.nombre, usuarioActual.email, "+57 300 000 0000", "Adobe Photoshop", "Registro Directo", "Lead");
+            actualizarUIAutenticacion();
+            cerrarModal('modal-login');
+            alert('¡Bienvenido, ' + usuarioActual.nombre + '!');
+        }
+
+        function procesarRegistro(e) {
+            e.preventDefault();
+            const nameInput = document.getElementById('reg-name');
+            const emailInput = document.getElementById('reg-email');
+            const nombre = nameInput ? nameInput.value.trim() : 'NUEVO USUARIO';
+            const email = emailInput ? emailInput.value.trim() : '';
+            usuarioActual = { nombre: nombre.toUpperCase(), email: email };
+            localStorage.setItem('lcm_user', JSON.stringify(usuarioActual));
+            registrarLeadAutomatico(usuarioActual.nombre, usuarioActual.email, "+57 300 000 0000", "Adobe Photoshop", "Registro Directo", "Lead");
+            actualizarUIAutenticacion();
+            cerrarModal('modal-register');
+            alert('¡Cuenta creada con éxito, ' + usuarioActual.nombre + '!\n✉️ Correo automático de bienvenida enviado.');
+        }
+
+        function cerrarSesion() {
+            usuarioActual = null;
+            localStorage.removeItem('lcm_user');
+            actualizarUIAutenticacion();
+        }
+
+        let cursos = [];
+        try {
+            cursos = JSON.parse(localStorage.getItem('lcm_cursos'));
+        } catch (e) {
+            cursos = null;
+        }
+
+        if (!cursos || !Array.isArray(cursos) || cursos.length === 0) {
+            cursos = [
+                {
+                    id: "1",
+                    titulo: "Adobe Photoshop",
+                    badge: "PS",
+                    color: "#FFD93D",
+                    duracion: "24 Horas",
+                    inscritos: [ADMIN_EMAIL],
+                    lecciones: [
+                        { titulo: "Interfaz y Espacio de Trabajo", video: "https://youtube.com", material: "#" },
+                        { titulo: "Capas y Máscaras", video: "https://youtube.com", material: "#" }
+                    ]
+                },
+                {
+                    id: "2",
+                    titulo: "Adobe Illustrator",
+                    badge: "AI",
+                    color: "#FF6B6B",
+                    duracion: "20 Horas",
+                    inscritos: [ADMIN_EMAIL],
+                    lecciones: [{ titulo: "Pluma y Trazos Vectoriales", video: "https://youtube.com", material: "#" }]
+                },
+                {
+                    id: "3",
+                    titulo: "Figma UI/UX",
+                    badge: "FG",
+                    color: "#4D96FF",
+                    duracion: "30 Horas",
+                    inscritos: [ADMIN_EMAIL],
+                    lecciones: [{ titulo: "Auto Layout y Componentes", video: "https://youtube.com", material: "#" }]
+                }
+            ];
+            localStorage.setItem('lcm_cursos', JSON.stringify(cursos));
+        }
+
+        let progreso = {};
+        try {
+            progreso = JSON.parse(localStorage.getItem('lcm_progreso')) || {};
+        } catch (e) {
+            progreso = {};
+        }
+
+        function guardarEnStorage() {
+            localStorage.setItem('lcm_cursos', JSON.stringify(cursos));
+            renderizarCursos();
+            actualizarBotonesInscripcion();
+        }
+
+        function toggleLeccion(cursoId, indexLeccion) {
+            if (!progreso[cursoId]) progreso[cursoId] = [];
+            const pos = progreso[cursoId].indexOf(indexLeccion);
+            if (pos > -1) {
+                progreso[cursoId].splice(pos, 1);
+            } else {
+                progreso[cursoId].push(indexLeccion);
+            }
+            localStorage.setItem('lcm_progreso', JSON.stringify(progreso));
+            renderizarCursos();
+        }
+
+        function actualizarBotonesInscripcion() {
+            const mapCursos = [
+                { idBtn: 'btn-curso-1', nombre: 'Adobe Photoshop' },
+                { idBtn: 'btn-curso-2', nombre: 'Adobe Illustrator' },
+                { idBtn: 'btn-curso-3', nombre: 'Figma UI/UX' }
+            ];
+
+            mapCursos.forEach(item => {
+                const contenedor = document.getElementById(item.idBtn);
+                if (!contenedor) return;
+                const cursoEncontrado = cursos.find(c => c.titulo.toLowerCase() === item.nombre.toLowerCase());
+                let estaInscrito = false;
+
+                if (usuarioActual && cursoEncontrado) {
+                    const isAdmin = esAdministrador();
+                    const inscritos = (cursoEncontrado.inscritos || []).map(e => e.toLowerCase().trim());
+                    if (isAdmin || inscritos.includes(usuarioActual.email.toLowerCase().trim())) {
+                        estaInscrito = true;
+                    }
+                }
+
+                if (estaInscrito) {
+                    contenedor.innerHTML = `<a href="#lecciones" class="brutal-btn bg-[#6BCB77] text-black px-3 py-1.5 text-xs font-bold uppercase inline-flex items-center gap-1">✓ Inscrito</a>`;
+                } else {
+                    contenedor.innerHTML = `<button type="button" onclick="abrirPasarelaPago('${item.nombre}', 50000)" class="brutal-btn bg-white text-black px-3 py-1.5 text-xs font-bold uppercase">Inscribirme</button>`;
+                }
+            });
+        }
+
+        function renderizarCursos() {
+            const container = document.getElementById('cursos-container');
+            if (!container) return;
+            container.innerHTML = '';
+
+            if (!usuarioActual) {
+                container.innerHTML = `
+                    <div class="col-span-3 brutal-card bg-white p-8 text-center">
+                        <h3 class="font-bold text-lg uppercase mb-2">Inicia sesión para ver tus cursos</h3>
+                        <p class="text-xs text-slate-600 mb-4">Debes ingresar con tu cuenta para acceder a las lecciones asignadas.</p>
+                        <button type="button" onclick="abrirModal('modal-login')" class="brutal-btn bg-[#6BCB77] text-black px-4 py-2 text-xs font-bold uppercase">Iniciar sesión</button>
+                    </div>
+                `;
+                return;
+            }
+
+            const isAdmin = esAdministrador();
+            let cursosVisibles = cursos;
+            if (!isAdmin) {
+                cursosVisibles = cursos.filter(c => {
+                    const inscritos = c.inscritos || [];
+                    return inscritos.map(e => e.toLowerCase().trim()).includes(usuarioActual.email.toLowerCase().trim());
+                });
+            }
+
+            if (cursosVisibles.length === 0) {
+                container.innerHTML = `
+                    <div class="col-span-3 brutal-card bg-white p-8 text-center">
+                        <h3 class="font-bold text-lg uppercase mb-2">No tienes cursos inscritos</h3>
+                        <p class="text-xs text-slate-600 mb-4">Explora nuestros programas destacados arriba y haz clic en "Inscribirme".</p>
+                        <a href="#cursos" class="brutal-btn bg-[#FFE600] text-black px-4 py-2 text-xs font-bold uppercase inline-block">Ver cursos</a>
+                    </div>
+                `;
+                return;
+            }
+
+            cursosVisibles.forEach(curso => {
+                const totalLecciones = (curso.lecciones && Array.isArray(curso.lecciones)) ? curso.lecciones.length : 0;
+                const completadasArr = progreso[curso.id] || [];
+                const leccionesCompletadas = completadasArr.length;
+                const porcentaje = totalLecciones > 0 ? Math.round((leccionesCompletadas / totalLecciones) * 100) : 0;
+                const card = document.createElement('div');
+                card.className = "brutal-card bg-white p-6 flex flex-col justify-between";
+
+                let leccionesHTML = '';
+                if (totalLecciones > 0) {
+                    curso.lecciones.forEach((l, idx) => {
+                        const estaCompletada = completadasArr.includes(idx);
+                        leccionesHTML += `
+                            <li class="border-2 border-black p-3 bg-[#FFFDF7] shadow-[2px_2px_0px_0px_#000] flex flex-col gap-2">
+                                <div class="flex items-center justify-between">
+                                    <label class="flex items-center gap-2 cursor-pointer text-sm font-bold">
+                                        <input type="checkbox" ${estaCompletada ? 'checked' : ''} onchange="toggleLeccion('${curso.id}', ${idx})" class="w-4 h-4 accent-black border-2 border-black cursor-pointer">
+                                        <span class="${estaCompletada ? 'line-through text-slate-500' : ''}">${idx + 1}. ${l.titulo || 'Lección sin título'}</span>
+                                    </label>
+                                </div>
+                                <div class="flex flex-wrap gap-2">
+                                    ${l.video ? `<a href="${l.video}" target="_blank" class="brutal-btn bg-[#FF6B6B] text-white px-2.5 py-1 text-[10px] font-bold uppercase flex items-center gap-1"><i class="ph-bold ph-play-circle"></i> Ver video</a>` : ''}
+                                    ${l.material ? `<a href="${l.material}" target="_blank" class="brutal-btn bg-[#6BCB77] text-black px-2.5 py-1 text-[10px] font-bold uppercase flex items-center gap-1"><i class="ph-bold ph-download"></i> Material</a>` : ''}
+                                </div>
+                            </li>
+                        `;
+                    });
+                }
+
+                let adminCardButtons = isAdmin ? `
+                    <div class="flex gap-1">
+                        <button type="button" onclick="editarCurso('${curso.id}')" title="Editar" class="brutal-btn bg-[#FFE600] px-2 py-1 text-xs font-bold">✏️</button>
+                        <button type="button" onclick="eliminarCurso('${curso.id}')" title="Eliminar" class="brutal-btn bg-[#FF6B6B] text-white px-2 py-1 text-xs font-bold">🗑️</button>
+                    </div>
+                ` : '';
+
+                card.innerHTML = `
+                    <div>
+                        <div class="flex justify-between items-center mb-3 pb-2 border-b-2 border-black">
+                            <span class="font-bold text-sm px-2 py-0.5 border border-black" style="background-color: ${curso.color || '#FFD93D'}">${curso.badge || 'CRS'} - ${curso.titulo || 'Curso'}</span>
+                            ${adminCardButtons}
+                        </div>
+                        <div class="mb-4 bg-white border-2 border-black p-2 shadow-[2px_2px_0px_0px_#000]">
+                            <div class="flex justify-between text-xs font-bold uppercase mb-1">
+                                <span>Progreso</span>
+                                <span>${porcentaje}% (${leccionesCompletadas}/${totalLecciones})</span>
+                            </div>
+                            <div class="w-full bg-slate-200 border-2 border-black h-3 overflow-hidden">
+                                <div class="bg-[#6BCB77] h-full transition-all duration-300" style="width: ${porcentaje}%"></div>
+                            </div>
+                        </div>
+                        <ul class="space-y-3 mb-6">${leccionesHTML || '<li class="text-xs font-bold text-slate-500">Sin lecciones registradas</li>'}</ul>
+                    </div>
+                    <div class="flex justify-between items-center bg-black text-white p-2 text-center uppercase">
+                        <span class="text-xs font-bold">${curso.duracion || '0 Horas'} • ${totalLecciones} Lección(es)</span>
+                        <button type="button" onclick="salirDeCurso('${curso.id}')" class="text-[10px] bg-[#FF6B6B] text-white px-2 py-1 font-bold uppercase border border-white hover:bg-red-700 transition">✕ Salir</button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function prepararCreacionCurso() {
+            if (!esAdministrador()) return;
+            document.getElementById('form-curso').reset();
+            document.getElementById('curso-id').value = '';
+            document.getElementById('admin-modal-title').innerText = '// CREAR NUEVO CURSO';
+            document.getElementById('curso-inscritos').value = ADMIN_EMAIL;
+            document.getElementById('lecciones-wrapper').innerHTML = '';
+            agregarCampoLeccion();
+        }
+
+        function agregarCampoLeccion(titulo = '', video = '', material = '') {
+            const wrapper = document.getElementById('lecciones-wrapper');
+            if (!wrapper) return;
+            const index = wrapper.children.length;
+            const div = document.createElement('div');
+            div.className = "border-2 border-black p-3 bg-[#FFFDF7] space-y-2 relative brutal-card";
+            div.innerHTML = `
+                <div class="flex justify-between items-center">
+                    <span class="text-xs font-bold uppercase">Lección #${index + 1}</span>
+                    <button type="button" onclick="this.parentElement.parentElement.remove()" class="text-xs font-bold text-red-600 hover:underline">Eliminar</button>
+                </div>
+                <input type="text" class="lec-titulo w-full border-2 border-black p-1.5 text-xs font-bold" placeholder="Título de la lección" value="${titulo}" required>
+                <div class="grid grid-cols-2 gap-2">
+                    <input type="url" class="lec-video w-full border-2 border-black p-1.5 text-xs" placeholder="URL Video" value="${video}">
+                    <input type="url" class="lec-material w-full border-2 border-black p-1.5 text-xs" placeholder="URL Material" value="${material}">
+                </div>
+            `;
+            wrapper.appendChild(div);
+        }
+
+        function editarCurso(id) {
+            if (!esAdministrador()) return;
+            const curso = cursos.find(c => c.id === id);
+            if (!curso) return;
+            document.getElementById('curso-id').value = curso.id;
+            document.getElementById('curso-titulo').value = curso.titulo;
+            document.getElementById('curso-badge').value = curso.badge;
+            document.getElementById('curso-color').value = curso.color;
+            document.getElementById('curso-duracion').value = curso.duracion;
+            document.getElementById('curso-inscritos').value = (curso.inscritos || []).join(', ');
+            document.getElementById('admin-modal-title').innerText = '// EDITAR CURSO';
+            const wrapper = document.getElementById('lecciones-wrapper');
+            wrapper.innerHTML = '';
+            if (curso.lecciones && curso.lecciones.length > 0) {
+                curso.lecciones.forEach(l => agregarCampoLeccion(l.titulo, l.video, l.material));
+            } else {
+                agregarCampoLeccion();
+            }
+            abrirModal('modal-admin');
+        }
+
+        function guardarCurso(e) {
+            e.preventDefault();
+            if (!esAdministrador()) return;
+            const id = document.getElementById('curso-id').value || Date.now().toString();
+            const titulo = document.getElementById('curso-titulo').value;
+            const badge = document.getElementById('curso-badge').value;
+            const color = document.getElementById('curso-color').value;
+            const duracion = document.getElementById('curso-duracion').value;
+            const inscritosText = document.getElementById('curso-inscritos').value;
+            const inscritos = inscritosText ? inscritosText.split(',').map(e => e.trim()).filter(e => e !== '') : [];
+
+            const lecciones = [];
+            document.querySelectorAll('#lecciones-wrapper > div').forEach(div => {
+                const lecTitulo = div.querySelector('.lec-titulo')?.value || '';
+                const lecVideo = div.querySelector('.lec-video')?.value || '';
+                const lecMaterial = div.querySelector('.lec-material')?.value || '';
+                if (lecTitulo.trim() !== '') lecciones.push({ titulo: lecTitulo, video: lecVideo, material: lecMaterial });
+            });
+
+            const index = cursos.findIndex(c => c.id === id);
+            const nuevoCurso = { id, titulo, badge, color, duracion, inscritos, lecciones };
+            if (index >= 0) cursos[index] = nuevoCurso;
+            else cursos.push(nuevoCurso);
+
+            guardarEnStorage();
+            cerrarModal('modal-admin');
+        }
+
+        function eliminarCurso(id) {
+            if (!esAdministrador()) return;
+            if (confirm("¿Estás seguro de que deseas eliminar este curso?")) {
+                cursos = cursos.filter(c => c.id !== id);
+                delete progreso[id];
+                localStorage.setItem('lcm_progreso', JSON.stringify(progreso));
+                guardarEnStorage();
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            try {
+                renderizarCursos();
+                actualizarUIAutenticacion();
+                actualizarBotonesInscripcion();
+                document.querySelectorAll('.software-card').forEach(card => {
+                    card.addEventListener('click', () => {
+                        const nombreSoftware = card.getAttribute('data-software');
+                        if (nombreSoftware) mostrarInfoSoftware(nombreSoftware);
+                    });
+                });
+            } catch (err) {
+                console.error("Error en la inicialización:", err);
+            }
+        });
+    </script>
+    <script>
+        // Ríos divisores: una línea fina que serpentea
+        (function () {
+            var NS = 'http://www.w3.org/2000/svg';
+
+            function el(nombre, attrs) {
+                var e = document.createElementNS(NS, nombre);
+                for (var k in attrs) e.setAttribute(k, attrs[k]);
+                return e;
+            }
+
+            function camino(W, fase, dy) {
+                var d = '';
+                for (var x = -40; x <= W + 40; x += 8) {
+                    var y = 60 + dy + 20 * Math.sin(x / 140 + fase) + 9 * Math.sin(x / 53 + fase * 2);
+                    d += (d ? ' L' : 'M') + x + ' ' + y.toFixed(1);
+                }
+                return d;
+            }
+
+            function construir(caja, i) {
+                caja.innerHTML = '';
+                var W = caja.clientWidth || 800;
+                var fase = i * 1.3;
+                var svg = el('svg', { width: W, height: 120, viewBox: '0 0 ' + W + ' 120' });
+                svg.appendChild(el('path', { d: camino(W, fase, 0), fill: 'none',
+                    stroke: '#15131C', 'stroke-width': 2.5, 'stroke-linecap': 'round' }));
+                [[14, '3 11', 0.55], [26, '24 16', 0.4]].forEach(function (r, j) {
+                    svg.appendChild(el('path', { d: camino(W, fase, r[0]), fill: 'none', stroke: '#15131C',
+                        'stroke-width': 1.5, 'stroke-linecap': 'round', 'stroke-dasharray': r[1],
+                        opacity: r[2], 'class': 'rio-onda rio-onda-' + j }));
+                });
+                caja.appendChild(svg);
+            }
+
+            function iniciar() {
+                document.querySelectorAll('.divisor-rio').forEach(construir);
+            }
+
+            var espera;
+            window.addEventListener('resize', function () {
+                clearTimeout(espera);
+                espera = setTimeout(iniciar, 200);
+            });
+            iniciar();
+        })();
+    </script>
+    <script>
+        // Aparición suave al hacer scroll: títulos, zonas y tarjetas estáticas
+        (function () {
+            if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            var obs = new IntersectionObserver(function (entradas) {
+                entradas.forEach(function (e) {
+                    if (!e.isIntersecting) return;
+                    var el = e.target;
+                    obs.unobserve(el);
+                    el.classList.add('rv-in');
+                    setTimeout(function () {
+                        el.classList.remove('rv', 'rv-in');
+                        el.style.removeProperty('--i');
+                    }, 1500);
+                });
+            }, { threshold: 0.1, rootMargin: '0px 0px -5% 0px' });
+
+            var grupos = new Map();
+            document.querySelectorAll('body > section[id]:not(#inicio), body > section[id]:not(#inicio) h2, body > section[id]:not(#inicio) .brutal-card').forEach(function (el) {
+                if (el.closest('#cursos-container')) return;
+                var n = grupos.get(el.parentElement) || 0;
+                grupos.set(el.parentElement, n + 1);
+                el.style.setProperty('--i', Math.min(n, 5));
+                el.classList.add('rv');
+                obs.observe(el);
+            });
+        })();
+    </script>
+    <script>
+        // Cookies: la elección se guarda en una cookie (y en localStorage como respaldo)
+        (function () {
+            var CLAVE = 'lcm_cookies';
+            var banner = document.getElementById('cookie-banner');
+            var boton = document.getElementById('cookie-reabrir');
+
+            function leer() {
+                try {
+                    var m = document.cookie.match(/(?:^|; )lcm_cookies=([^;]*)/);
+                    if (m) return JSON.parse(decodeURIComponent(m[1]));
+                } catch (e) {}
+                try { return JSON.parse(localStorage.getItem(CLAVE)); } catch (e) { return null; }
+            }
+
+            function guardar(c) {
+                var v = JSON.stringify(c);
+                try { document.cookie = CLAVE + '=' + encodeURIComponent(v) + '; max-age=31536000; path=/; SameSite=Lax'; } catch (e) {}
+                try { localStorage.setItem(CLAVE, v); } catch (e) {}
+                window.lcmCookies = c;
+                document.dispatchEvent(new CustomEvent('lcm:cookies', { detail: c }));
+            }
+
+            function mostrar(c) {
+                banner.style.display = c ? 'none' : 'flex';
+                boton.style.display = c ? 'block' : 'none';
+                document.getElementById('ck-analitica').checked = !!(c && c.analitica);
+                document.getElementById('ck-marketing').checked = !!(c && c.marketing);
+            }
+
+            window.lcmCookiesElegir = function (accion) {
+                var c = { necesarias: true, analitica: false, marketing: false, fecha: new Date().toISOString() };
+                if (accion === 'aceptar') { c.analitica = true; c.marketing = true; }
+                if (accion === 'guardar') {
+                    c.analitica = document.getElementById('ck-analitica').checked;
+                    c.marketing = document.getElementById('ck-marketing').checked;
+                }
+                guardar(c);
+                mostrar(c);
+                cerrarModal('modal-cookies');
+            };
+
+            var actual = leer();
+            window.lcmCookies = actual;
+            mostrar(actual);
+        })();
+    </script>
+    <script>
+        // Rellena los datos del responsable en los textos legales
+        (function () {
+            var C = window.LCM_CONFIG || {};
+            document.querySelectorAll('[data-legal]').forEach(function (el) {
+                var v = C[el.getAttribute('data-legal')] || '';
+                el.textContent = v;
+                if (/^\[/.test(v)) el.classList.add('por-completar');
+            });
+        })();
+
+        // Google Analytics 4 y Microsoft Clarity: solo se cargan si la persona acepta cookies de analítica
+        (function () {
+            var C = window.LCM_CONFIG || {};
+            function valido(v) { return v && !/^(G-X+|X+)$/.test(v); }
+            var gaListo = false, clListo = false;
+
+            window.dataLayer = window.dataLayer || [];
+            function gtag() { dataLayer.push(arguments); }
+            window.gtag = gtag;
+            gtag('consent', 'default', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+
+            function cargarGA() {
+                if (gaListo || !valido(C.ga4)) return;
+                gaListo = true;
+                var s = document.createElement('script');
+                s.async = true;
+                s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(C.ga4);
+                document.head.appendChild(s);
+                gtag('js', new Date());
+                gtag('config', C.ga4);
+            }
+
+            function cargarClarity() {
+                if (clListo || !valido(C.clarity)) return;
+                clListo = true;
+                (function (c, l, a, r, i, t, y) {
+                    c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+                    t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i;
+                    y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+                })(window, document, 'clarity', 'script', C.clarity);
+            }
+
+            function borrarCookies(patron) {
+                document.cookie.split(';').forEach(function (c) {
+                    var n = c.split('=')[0].trim();
+                    if (patron.test(n)) document.cookie = n + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/';
+                });
+            }
+
+            function aplicar(c) {
+                var an = !!(c && c.analitica), mk = !!(c && c.marketing);
+                if (valido(C.ga4)) window['ga-disable-' + C.ga4] = !an;
+                gtag('consent', 'update', {
+                    analytics_storage: an ? 'granted' : 'denied',
+                    ad_storage: mk ? 'granted' : 'denied',
+                    ad_user_data: mk ? 'granted' : 'denied',
+                    ad_personalization: mk ? 'granted' : 'denied'
+                });
+                if (an) { cargarGA(); cargarClarity(); } else if (gaListo) { borrarCookies(/^_ga/); }
+                if (clListo) {
+                    window.clarity('consentv2', { ad_Storage: mk ? 'granted' : 'denied', analytics_Storage: an ? 'granted' : 'denied' });
+                }
+            }
+
+            // Eventos de conversión (sin datos personales). Cambia 'inscripcion' por 'purchase' cuando el pago sea real.
+            function evento(nombre, params) {
+                if (gaListo && window.lcmCookies && window.lcmCookies.analitica) gtag('event', nombre, params || {});
+            }
+            function envolver(nombre, antes, despues) {
+                var original = window[nombre];
+                if (typeof original !== 'function') return;
+                window[nombre] = function () {
+                    var datos = antes ? antes.apply(null, arguments) : null;
+                    var r = original.apply(this, arguments);
+                    if (despues) despues(datos, arguments);
+                    return r;
+                };
+            }
+            envolver('procesarRegistro', null, function () { evento('sign_up', { method: 'formulario' }); });
+            envolver('procesarFormularioInfo', null, function () { evento('generate_lead', { origen: 'formulario_info' }); });
+            envolver('abrirPasarelaPago', null, function (d, a) {
+                if (document.getElementById('modal-pasarela').style.display === 'flex') evento('begin_checkout', { item_name: a[0], value: a[1], currency: 'COP' });
+            });
+            envolver('procesarPagoInterno', function () {
+                return document.getElementById('pago-curso-nombre-hidden').value;
+            }, function (curso) { evento('inscripcion', { item_name: curso, currency: 'COP' }); });
+
+            document.addEventListener('lcm:cookies', function (e) { aplicar(e.detail); });
+            aplicar(window.lcmCookies);
+        })();
+    </script>
+    <script>
+        // Metodología: al pulsar cada tarjeta se abre una ventana con más detalle
+        (function () {
+            var info = {
+                proyectos: ['1. Proyectos reales', 'Cada módulo termina con un proyecto que podrías mostrarle a un cliente: un fotomontaje, un logotipo vectorial o el prototipo de una app. Trabajas con briefs reales, aplicas lo aprendido paso a paso y vas armando tu portafolio desde el primer curso.'],
+                kanban: ['2. Tablero Kanban', 'Ves tus tareas organizadas en columnas: por hacer, en progreso y entregado. Cada lección y cada entrega tiene su estado, y recibes revisiones de tus trabajos en nuestro sistema LMS, así que siempre sabes qué sigue y qué te falta.'],
+                certificado: ['3. Certificado', 'Cuando completas todas las lecciones de un módulo recibes un certificado que acredita tus habilidades técnicas. Puedes añadirlo a tu hoja de vida y a tu perfil de LinkedIn. Es un certificado de participación, no un título de educación formal.']
+            };
+            document.querySelectorAll('[data-metodo]').forEach(function (tarjeta) {
+                function abrir() {
+                    var d = info[tarjeta.getAttribute('data-metodo')];
+                    document.getElementById('software-modal-title').innerText = d[0];
+                    document.getElementById('software-modal-desc').innerText = d[1];
+                    abrirModal('modal-software');
+                }
+                tarjeta.addEventListener('click', abrir);
+                tarjeta.addEventListener('keydown', function (e) {
+                    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrir(); }
+                });
+            });
+        })();
+    </script>
+</body>
+</html>
 
